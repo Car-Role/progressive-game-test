@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <meta name="description" content="Forger2 — a 2D crafting, automation and exploration game with co-op multiplayer." />
+    <meta name="color-scheme" content="dark" />
+    <title>Forger2</title>
+    <link rel="stylesheet" href="/src/ui/theme.css" />
+  </head>
+  <body>
+    <!--
+      Two rendering contexts, with a deliberate seam:
+        #game-root  — Phaser canvas. Anything that tracks a WORLD position
+                      (sprites, damage numbers, health bars, placement ghosts).
+        #ui-root    — DOM overlay. Screen-space chrome only. DOM is used because
+                      accessibility (colorblind palettes, reduced motion, focus
+                      order, aria) is a hard requirement and there is no honest
+                      path to an accessible Phaser UI, and because the text-heavy
+                      panels (64-node skill tree, market, museum) are trivial in
+                      CSS grid and painful in canvas.
+      #ui-root is pointer-events:none; individual panels opt back in.
+    -->
+    <div id="game-root" aria-hidden="true"></div>
+    <div id="ui-root"></div>
+    <div id="tooltip-root" role="tooltip" aria-hidden="true"></div>
+    <div id="a11y-live" class="sr-only" role="status" aria-live="polite"></div>
+
+    <noscript>
+      <p style="color: #fff; font-family: sans-serif; padding: 2rem">
+        Forger2 needs JavaScript enabled to run.
+      </p>
+    </noscript>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

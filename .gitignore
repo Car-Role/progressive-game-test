@@ -1,0 +1,23 @@
+node_modules/
+dist/
+coverage/
+
+# Build outputs are derived from assets-src/vendor + the pipeline. Committing
+# them would double repo size and produce binary merge conflicts on every
+# atlas change. CI runs `npm run assets:build` before `npm run build`.
+public/assets/
+.assets-cache/
+
+# The full 109 MB upstream packs. Only the culled subset in
+# assets-src/vendor/ is committed, which is what makes the build hermetic.
+assets-src/packs/
+
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.env
+.env.*

@@ -1,0 +1,49 @@
+{
+  "name": "forger2",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A 2D top-down crafting, automation and exploration game with multiplayer designed in from day one.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:ui": "vitest run --project ui",
+    "coverage": "vitest run --coverage",
+    "assets:fetch": "node tools/assets/fetch.mjs",
+    "assets:cull": "node tools/assets/cull.mjs",
+    "assets:build": "node tools/assets/build.mjs",
+    "assets:check": "node tools/assets/build.mjs --check",
+    "assets:report": "node tools/assets/report.mjs",
+    "assets:credits": "node tools/assets/credits.mjs",
+    "assets:clean": "node -e \"require('fs').rmSync('.assets-cache',{recursive:true,force:true})\"",
+    "predev": "npm run assets:build",
+    "prebuild": "npm run assets:build",
+    "verify": "npm run typecheck && npm run lint && npm run test"
+  },
+  "dependencies": {
+    "peerjs": "^1.5.4",
+    "phaser": "^3.80.1"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@types/node": "^20.12.0",
+    "@typescript-eslint/eslint-plugin": "^7.8.0",
+    "@typescript-eslint/parser": "^7.8.0",
+    "@vitest/coverage-v8": "^1.6.0",
+    "eslint": "^8.57.0",
+    "jsdom": "^24.0.0",
+    "json5": "^2.2.3",
+    "pngjs": "^7.0.0",
+    "typescript": "^5.4.5",
+    "vite": "^5.2.0",
+    "vitest": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
