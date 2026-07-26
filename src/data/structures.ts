@@ -574,7 +574,10 @@ export const STRUCTURES: Record<StructureId, StructureDef> = {
     desc: t('structure.shrine.desc'),
     sprite: 'icon_faith',
     category: 'special',
-    // Worldgen places shrines; they are not craftable, hence no `recipe`.
+    // Worldgen places most shrines, but the recipe exists so a player can add
+    // one to a parcel that lacks it.
+    recipe: 'build_shrine',
+    unlockedBy: 'faith',
     placement: {
       on: 'land',
       requiresOwned: false,
@@ -593,6 +596,8 @@ export const STRUCTURES: Record<StructureId, StructureDef> = {
     desc: t('structure.portal.desc'),
     sprite: 'icon_magic',
     category: 'special',
+    recipe: 'build_portal',
+    unlockedBy: 'thaumaturgy',
     placement: {
       on: 'any',
       requiresOwned: false,

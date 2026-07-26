@@ -237,14 +237,17 @@ describe('structures: upgrades and recipes', () => {
     }
   });
 
-  it('makes every structure craftable except worldgen-only shrines and portals', () => {
+  it('makes every structure craftable', () => {
+    // recipes.ts generates a `build_<id>` for every StructureId, so nothing here
+    // may be unbuildable — a structure the player can only find is a structure
+    // they can lose permanently.
     const uncraftable = IDS.filter((id) => STRUCTURES[id].recipe === undefined);
-    expect(uncraftable.sort()).toEqual(['portal', 'shrine']);
+    expect(uncraftable).toEqual([]);
   });
 
-  it('reports the recipe id, or null, through buildRecipeId', () => {
+  it('reports the recipe id through buildRecipeId', () => {
     expect(buildRecipeId('furnace')).toBe('build_furnace');
-    expect(buildRecipeId('shrine')).toBeNull();
+    expect(buildRecipeId('shrine')).toBe('build_shrine');
   });
 });
 

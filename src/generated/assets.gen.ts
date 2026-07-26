@@ -16,6 +16,618 @@
 
 /** Every addressable sprite. `atlas: null` means no packed art exists yet. */
 export const SPRITE_FRAMES = {
+  boss_great_demon_attack: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_attack_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_attack_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_attack_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_attack_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_attack_4: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_hit: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_hit_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_hit_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_hit_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_hit_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_idle: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_idle_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_idle_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_idle_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_idle_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_idle_4: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_idle_5: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_walk: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_walk_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_walk_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_walk_10: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_walk_11: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_walk_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_walk_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_walk_4: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_walk_5: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_walk_6: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_walk_7: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_walk_8: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_great_demon_walk_9: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_attack: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_attack_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_attack_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_attack_10: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_attack_11: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_attack_12: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_attack_13: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_attack_14: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_attack_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_attack_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_attack_4: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_attack_5: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_attack_6: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_attack_7: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_attack_8: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_attack_9: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_hit: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_hit_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_hit_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_hit_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_hit_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_hit_4: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_hit_5: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_hit_6: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_hit_7: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_idle: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_idle_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_idle_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_idle_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_idle_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_idle_4: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_idle_5: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_walk: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_walk_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_walk_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_walk_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_walk_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_walk_4: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_walk_5: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_walk_6: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_walk_7: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_walk_8: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_greater_ice_wizard_walk_9: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_skeleton_king_attack: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_skeleton_king_attack_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_skeleton_king_attack_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_skeleton_king_attack_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_skeleton_king_hit: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_skeleton_king_hit_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_skeleton_king_hit_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_skeleton_king_hit_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_skeleton_king_idle: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_skeleton_king_idle_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_skeleton_king_idle_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_skeleton_king_idle_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_skeleton_king_idle_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_skeleton_king_idle_4: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_hit: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_hit_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_hit_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_hit_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_hit_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_hit_4: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_idle: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_idle_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_idle_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_idle_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_idle_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_idle_4: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_jump: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_jump_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_jump_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_jump_10: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_jump_11: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_jump_12: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_jump_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_jump_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_jump_4: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_jump_5: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_jump_6: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_jump_7: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_jump_8: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_slime_king_jump_9: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_thunder_elemental_hit: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_thunder_elemental_hit_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_thunder_elemental_hit_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_thunder_elemental_hit_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_thunder_elemental_idle: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_thunder_elemental_idle_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_thunder_elemental_idle_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_thunder_elemental_idle_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_thunder_elemental_idle_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_thunder_elemental_idle_4: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_thunder_elemental_walk: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_thunder_elemental_walk_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_thunder_elemental_walk_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_thunder_elemental_walk_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_thunder_elemental_walk_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_thunder_elemental_walk_4: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_thunder_elemental_walk_5: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_attack: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_attack_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_attack_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_attack_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_attack_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_attack_4: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_attack_5: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_hit: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_hit_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_hit_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_hit_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_hit_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_idle: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_idle_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_idle_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_idle_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_idle_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_walk: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_walk_0: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_walk_1: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_walk_2: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
+  boss_void_sovereign_walk_3: {
+    atlas: 'bosses',
+    origin: 'pack',
+  },
   food_berry_pie: {
     atlas: 'items',
     origin: 'derived',
@@ -3329,6 +3941,11 @@ export const ATLASES = {
     json: 'assets/atlas/actors.json',
     png: 'assets/atlas/actors.png',
   },
+  bosses: {
+    frameCount: 153,
+    json: 'assets/atlas/bosses.json',
+    png: 'assets/atlas/bosses.png',
+  },
   fx: {
     frameCount: 24,
     json: 'assets/atlas/fx.json',
@@ -3392,6 +4009,186 @@ export const ANIMS = {
       },
       layout: 'dirGrid',
       mirrorRight: true,
+    },
+  },
+  boss_great_demon: {
+    attack: {
+      fps: 12,
+      frames: {
+        all: ['boss_great_demon_attack_0', 'boss_great_demon_attack_1', 'boss_great_demon_attack_2', 'boss_great_demon_attack_3', 'boss_great_demon_attack_4'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+    hit: {
+      fps: 12,
+      frames: {
+        all: ['boss_great_demon_hit_0', 'boss_great_demon_hit_1', 'boss_great_demon_hit_2', 'boss_great_demon_hit_3'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+    idle: {
+      fps: 6,
+      frames: {
+        all: ['boss_great_demon_idle_0', 'boss_great_demon_idle_1', 'boss_great_demon_idle_2', 'boss_great_demon_idle_3', 'boss_great_demon_idle_4', 'boss_great_demon_idle_5'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+    walk: {
+      fps: 8,
+      frames: {
+        all: ['boss_great_demon_walk_0', 'boss_great_demon_walk_1', 'boss_great_demon_walk_2', 'boss_great_demon_walk_3', 'boss_great_demon_walk_4', 'boss_great_demon_walk_5', 'boss_great_demon_walk_6', 'boss_great_demon_walk_7', 'boss_great_demon_walk_8', 'boss_great_demon_walk_9', 'boss_great_demon_walk_10', 'boss_great_demon_walk_11'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+  },
+  boss_greater_ice_wizard: {
+    attack: {
+      fps: 12,
+      frames: {
+        all: ['boss_greater_ice_wizard_attack_0', 'boss_greater_ice_wizard_attack_1', 'boss_greater_ice_wizard_attack_2', 'boss_greater_ice_wizard_attack_3', 'boss_greater_ice_wizard_attack_4', 'boss_greater_ice_wizard_attack_5', 'boss_greater_ice_wizard_attack_6', 'boss_greater_ice_wizard_attack_7', 'boss_greater_ice_wizard_attack_8', 'boss_greater_ice_wizard_attack_9', 'boss_greater_ice_wizard_attack_10', 'boss_greater_ice_wizard_attack_11', 'boss_greater_ice_wizard_attack_12', 'boss_greater_ice_wizard_attack_13', 'boss_greater_ice_wizard_attack_14'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+    hit: {
+      fps: 12,
+      frames: {
+        all: ['boss_greater_ice_wizard_hit_0', 'boss_greater_ice_wizard_hit_1', 'boss_greater_ice_wizard_hit_2', 'boss_greater_ice_wizard_hit_3', 'boss_greater_ice_wizard_hit_4', 'boss_greater_ice_wizard_hit_5', 'boss_greater_ice_wizard_hit_6', 'boss_greater_ice_wizard_hit_7'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+    idle: {
+      fps: 6,
+      frames: {
+        all: ['boss_greater_ice_wizard_idle_0', 'boss_greater_ice_wizard_idle_1', 'boss_greater_ice_wizard_idle_2', 'boss_greater_ice_wizard_idle_3', 'boss_greater_ice_wizard_idle_4', 'boss_greater_ice_wizard_idle_5'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+    walk: {
+      fps: 8,
+      frames: {
+        all: ['boss_greater_ice_wizard_walk_0', 'boss_greater_ice_wizard_walk_1', 'boss_greater_ice_wizard_walk_2', 'boss_greater_ice_wizard_walk_3', 'boss_greater_ice_wizard_walk_4', 'boss_greater_ice_wizard_walk_5', 'boss_greater_ice_wizard_walk_6', 'boss_greater_ice_wizard_walk_7', 'boss_greater_ice_wizard_walk_8', 'boss_greater_ice_wizard_walk_9'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+  },
+  boss_skeleton_king: {
+    attack: {
+      fps: 10,
+      frames: {
+        all: ['boss_skeleton_king_attack_0', 'boss_skeleton_king_attack_1', 'boss_skeleton_king_attack_2'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+    hit: {
+      fps: 12,
+      frames: {
+        all: ['boss_skeleton_king_hit_0', 'boss_skeleton_king_hit_1', 'boss_skeleton_king_hit_2'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+    idle: {
+      fps: 6,
+      frames: {
+        all: ['boss_skeleton_king_idle_0', 'boss_skeleton_king_idle_1', 'boss_skeleton_king_idle_2', 'boss_skeleton_king_idle_3', 'boss_skeleton_king_idle_4'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+  },
+  boss_slime_king: {
+    attack: {
+      fps: 10,
+      frames: {
+        all: ['boss_slime_king_jump_0', 'boss_slime_king_jump_1', 'boss_slime_king_jump_2', 'boss_slime_king_jump_3', 'boss_slime_king_jump_4', 'boss_slime_king_jump_5', 'boss_slime_king_jump_6', 'boss_slime_king_jump_7', 'boss_slime_king_jump_8', 'boss_slime_king_jump_9', 'boss_slime_king_jump_10', 'boss_slime_king_jump_11', 'boss_slime_king_jump_12'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+    hit: {
+      fps: 12,
+      frames: {
+        all: ['boss_slime_king_hit_0', 'boss_slime_king_hit_1', 'boss_slime_king_hit_2', 'boss_slime_king_hit_3', 'boss_slime_king_hit_4'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+    idle: {
+      fps: 6,
+      frames: {
+        all: ['boss_slime_king_idle_0', 'boss_slime_king_idle_1', 'boss_slime_king_idle_2', 'boss_slime_king_idle_3', 'boss_slime_king_idle_4'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+  },
+  boss_thunder_elemental: {
+    hit: {
+      fps: 12,
+      frames: {
+        all: ['boss_thunder_elemental_hit_0', 'boss_thunder_elemental_hit_1', 'boss_thunder_elemental_hit_2'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+    idle: {
+      fps: 6,
+      frames: {
+        all: ['boss_thunder_elemental_idle_0', 'boss_thunder_elemental_idle_1', 'boss_thunder_elemental_idle_2', 'boss_thunder_elemental_idle_3', 'boss_thunder_elemental_idle_4'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+    walk: {
+      fps: 8,
+      frames: {
+        all: ['boss_thunder_elemental_walk_0', 'boss_thunder_elemental_walk_1', 'boss_thunder_elemental_walk_2', 'boss_thunder_elemental_walk_3', 'boss_thunder_elemental_walk_4', 'boss_thunder_elemental_walk_5'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+  },
+  boss_void_sovereign: {
+    attack: {
+      fps: 12,
+      frames: {
+        all: ['boss_void_sovereign_attack_0', 'boss_void_sovereign_attack_1', 'boss_void_sovereign_attack_2', 'boss_void_sovereign_attack_3', 'boss_void_sovereign_attack_4', 'boss_void_sovereign_attack_5'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+    hit: {
+      fps: 12,
+      frames: {
+        all: ['boss_void_sovereign_hit_0', 'boss_void_sovereign_hit_1', 'boss_void_sovereign_hit_2', 'boss_void_sovereign_hit_3'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+    idle: {
+      fps: 6,
+      frames: {
+        all: ['boss_void_sovereign_idle_0', 'boss_void_sovereign_idle_1', 'boss_void_sovereign_idle_2', 'boss_void_sovereign_idle_3'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
+    },
+    walk: {
+      fps: 8,
+      frames: {
+        all: ['boss_void_sovereign_walk_0', 'boss_void_sovereign_walk_1', 'boss_void_sovereign_walk_2', 'boss_void_sovereign_walk_3'],
+      },
+      layout: 'strip',
+      mirrorRight: false,
     },
   },
   demon: {
@@ -3928,6 +4725,6 @@ export type AnimActor = keyof typeof ANIMS;
  */
 export const COVERAGE_BASELINE = {
   derived: 170,
-  pack: 635,
+  pack: 788,
   procedural: 2,
 } as const;

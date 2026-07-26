@@ -1,0 +1,147 @@
+// Boss sprite strips.
+//
+// Frame width is NOT derivable from strip height, and getting it wrong shears
+// the sprite silently — it looks like a rendering bug and survives until
+// playtest. `GiantSlime/Idle.png` is 310x52: five frames of 62px, not 52.
+//
+// The widths below were determined by cross-clip consistency, which pins them
+// uniquely: for each boss there is exactly one frame width that divides EVERY
+// one of its clips into a whole number of frames. GiantSlime is the clearest
+// case — 310, 310 and 806 share only 62. That is a stronger derivation than
+// eyeballing a single strip, and `build.mjs` assertion 4
+// (`imageWidth === fw * frames`) then re-proves it per clip at build time.
+//
+// Six bosses are mapped. `DragonBlue`/`DragonGreen` are deliberately excluded:
+// they ship as segmented parts (Head/Body1/Body2/BodyEnd/Wing) rather than
+// strips, and would need a bespoke multi-part chain renderer for one enemy.
+// `GiantFlam`/`GiantSpirit` are excluded too — they have only Idle and Hit, with
+// no walk or attack, so they read better as elite enemies than as bosses.
+//
+// Mapping to the game's six bosses:
+//   slime_king         -> GiantSlime   (grass, sigil-summoned)
+//   skeleton_king      -> GiantFrog    (graveyard, sigil-summoned)
+//   thunder_elemental  -> DemonCyclop  (Ancient Tomb)
+//   greater_ice_wizard -> TenguRed     (Crystal Cave)
+//   great_demon        -> GiantBamboo  (Fire Temple)
+//   void_sovereign     -> SquidGreen   (Void)
+{
+  // --- slime_king: GiantSlime, fw 62 (310=5x62, 310=5x62, 806=13x62) --------
+  boss_slime_king_idle: {
+    src: 'ninja-adventure/Actor/Boss/GiantSlime/Idle.png',
+    strip: { fw: 62, fh: 52, frames: 5 }, atlas: 'bosses',
+    actor: 'boss_slime_king', clip: 'idle', fps: 6,
+  },
+  boss_slime_king_hit: {
+    src: 'ninja-adventure/Actor/Boss/GiantSlime/Hit.png',
+    strip: { fw: 62, fh: 52, frames: 5 }, atlas: 'bosses',
+    actor: 'boss_slime_king', clip: 'hit', fps: 12,
+  },
+  boss_slime_king_jump: {
+    src: 'ninja-adventure/Actor/Boss/GiantSlime/Jump.png',
+    strip: { fw: 62, fh: 52, frames: 13 }, atlas: 'bosses',
+    actor: 'boss_slime_king', clip: 'attack', fps: 10,
+  },
+
+  // --- skeleton_king: GiantFrog, fw 40 (120=3x40, 240=6x40, 120=3x40) -------
+  // Note the source encodes its size in the filename: `Idle40x40.png`.
+  boss_skeleton_king_idle: {
+    src: 'ninja-adventure/Actor/Boss/GiantFrog/Idle40x40.png',
+    strip: { fw: 40, fh: 40, frames: 5 }, atlas: 'bosses',
+    actor: 'boss_skeleton_king', clip: 'idle', fps: 6,
+  },
+  boss_skeleton_king_hit: {
+    src: 'ninja-adventure/Actor/Boss/GiantFrog/Hit.png',
+    strip: { fw: 40, fh: 40, frames: 3 }, atlas: 'bosses',
+    actor: 'boss_skeleton_king', clip: 'hit', fps: 12,
+  },
+  boss_skeleton_king_attack: {
+    src: 'ninja-adventure/Actor/Boss/GiantFrog/Attack.png',
+    strip: { fw: 40, fh: 40, frames: 3 }, atlas: 'bosses',
+    actor: 'boss_skeleton_king', clip: 'attack', fps: 10,
+  },
+
+  // --- thunder_elemental: DemonCyclop, fw 50 (250=5x50, 150=3x50, 300=6x50) -
+  boss_thunder_elemental_idle: {
+    src: 'ninja-adventure/Actor/Boss/DemonCyclop/Idle.png',
+    strip: { fw: 50, fh: 50, frames: 5 }, atlas: 'bosses',
+    actor: 'boss_thunder_elemental', clip: 'idle', fps: 6,
+  },
+  boss_thunder_elemental_hit: {
+    src: 'ninja-adventure/Actor/Boss/DemonCyclop/Hit.png',
+    strip: { fw: 50, fh: 50, frames: 3 }, atlas: 'bosses',
+    actor: 'boss_thunder_elemental', clip: 'hit', fps: 12,
+  },
+  boss_thunder_elemental_walk: {
+    src: 'ninja-adventure/Actor/Boss/DemonCyclop/Walk.png',
+    strip: { fw: 50, fh: 50, frames: 6 }, atlas: 'bosses',
+    actor: 'boss_thunder_elemental', clip: 'walk', fps: 8,
+  },
+
+  // --- greater_ice_wizard: TenguRed, fw 82 (492=6, 656=8, 820=10, 1230=15) --
+  boss_greater_ice_wizard_idle: {
+    src: 'ninja-adventure/Actor/Boss/TenguRed/Idle.png',
+    strip: { fw: 82, fh: 82, frames: 6 }, atlas: 'bosses',
+    actor: 'boss_greater_ice_wizard', clip: 'idle', fps: 6,
+  },
+  boss_greater_ice_wizard_hit: {
+    src: 'ninja-adventure/Actor/Boss/TenguRed/Hit.png',
+    strip: { fw: 82, fh: 82, frames: 8 }, atlas: 'bosses',
+    actor: 'boss_greater_ice_wizard', clip: 'hit', fps: 12,
+  },
+  boss_greater_ice_wizard_walk: {
+    src: 'ninja-adventure/Actor/Boss/TenguRed/Walk.png',
+    strip: { fw: 82, fh: 82, frames: 10 }, atlas: 'bosses',
+    actor: 'boss_greater_ice_wizard', clip: 'walk', fps: 8,
+  },
+  boss_greater_ice_wizard_attack: {
+    src: 'ninja-adventure/Actor/Boss/TenguRed/Attack.png',
+    strip: { fw: 82, fh: 82, frames: 15 }, atlas: 'bosses',
+    actor: 'boss_greater_ice_wizard', clip: 'attack', fps: 12,
+  },
+
+  // --- great_demon: GiantBamboo, fw 62 (372=6, 248=4, 744=12, 310=5) --------
+  boss_great_demon_idle: {
+    src: 'ninja-adventure/Actor/Boss/GiantBamboo/Idle.png',
+    strip: { fw: 62, fh: 62, frames: 6 }, atlas: 'bosses',
+    actor: 'boss_great_demon', clip: 'idle', fps: 6,
+  },
+  boss_great_demon_hit: {
+    src: 'ninja-adventure/Actor/Boss/GiantBamboo/Hit.png',
+    strip: { fw: 62, fh: 62, frames: 4 }, atlas: 'bosses',
+    actor: 'boss_great_demon', clip: 'hit', fps: 12,
+  },
+  boss_great_demon_walk: {
+    src: 'ninja-adventure/Actor/Boss/GiantBamboo/Walk.png',
+    strip: { fw: 62, fh: 62, frames: 12 }, atlas: 'bosses',
+    actor: 'boss_great_demon', clip: 'walk', fps: 8,
+  },
+  boss_great_demon_attack: {
+    src: 'ninja-adventure/Actor/Boss/GiantBamboo/Attack.png',
+    strip: { fw: 62, fh: 62, frames: 5 }, atlas: 'bosses',
+    actor: 'boss_great_demon', clip: 'attack', fps: 12,
+  },
+
+  // --- void_sovereign: SquidGreen, fw 76 (304=4, 304=4, 304=4, 456=6) -------
+  // Source height is 79 but the frame is 76 wide; the extra 3px of height is
+  // real art, so fh stays 79 and the packer trims per frame.
+  boss_void_sovereign_idle: {
+    src: 'ninja-adventure/Actor/Boss/SquidGreen/Idle.png',
+    strip: { fw: 76, fh: 79, frames: 4 }, atlas: 'bosses',
+    actor: 'boss_void_sovereign', clip: 'idle', fps: 6,
+  },
+  boss_void_sovereign_hit: {
+    src: 'ninja-adventure/Actor/Boss/SquidGreen/Hit.png',
+    strip: { fw: 76, fh: 79, frames: 4 }, atlas: 'bosses',
+    actor: 'boss_void_sovereign', clip: 'hit', fps: 12,
+  },
+  boss_void_sovereign_walk: {
+    src: 'ninja-adventure/Actor/Boss/SquidGreen/Walk.png',
+    strip: { fw: 76, fh: 79, frames: 4 }, atlas: 'bosses',
+    actor: 'boss_void_sovereign', clip: 'walk', fps: 8,
+  },
+  boss_void_sovereign_attack: {
+    src: 'ninja-adventure/Actor/Boss/SquidGreen/Attack.png',
+    strip: { fw: 76, fh: 79, frames: 6 }, atlas: 'bosses',
+    actor: 'boss_void_sovereign', clip: 'attack', fps: 12,
+  },
+}

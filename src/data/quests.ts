@@ -49,12 +49,12 @@ export const QUESTS: Record<QuestId, QuestDef> = {
     npc: 'druid',
     objectives: [
       { o: 'collect', item: 'fiber', n: 50, consume: true },
-      { o: 'craft', recipe: 'craft_thread', n: 5 },
+      { o: 'craft', recipe: 'spin_thread', n: 5 },
     ],
     rewards: [
       { r: 'item', item: 'sword_druid', n: 1 },
       { r: 'xp', n: 350 },
-      { r: 'unlockRecipe', recipe: 'craft_druid_scroll' },
+      { r: 'unlockRecipe', recipe: 'scroll_druid' },
     ],
     dialogueStart: 'druid_greet',
     dialogueActive: 'druid_active',
