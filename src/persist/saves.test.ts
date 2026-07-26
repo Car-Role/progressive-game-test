@@ -10,6 +10,7 @@ import type { KvStore } from './idb';
 import { memoryStore } from './idb';
 import type { SaveMeta, SaveSlot, TimerHandle } from './saves';
 import { AUTOSAVE_DELAY_MS, SaveStore, createAutosaver } from './saves';
+import { downloadSave, exportSaveToBlob, importSaveFromText } from './exportImport';
 
 const SLOTS = BALANCE.save.backupSlots;
 
@@ -814,5 +815,39 @@ describe('createAutosaver', () => {
     const r = await store.load('ROOM');
     if (!r.ok) throw new Error('expected a save');
     expect(r.value.world.dayCount).toBe(6);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Export / import
+//
+// `exportImport.ts` owns no test file of its own; it is the player-facing half of
+// the same durability guarantee, so it is covered here rather than nowhere.
+// ---------------------------------------------------------------------------
+
+describe('export and import', () => {
+  it('produces a dated filename and round-trips through import', () => {
+    const state = buildState(6, 2);
+    const { filename, json } = exportSaveToBlob(state, 'ABCD', new Date('2026-07-25T11:00:00Z'));
+    expect(filename).toBe('forger2-ABCD-2026-07-25.json');
+    const back = importSaveFromText(json);
+    if (!back.ok) throw new Error(back.error.message);
+    expect(back.value).toEqual(state);
+  });
+
+  it('sanitizes a hostile room name out of the filename', () => {
+    const { filename } = exportSaveToBlob(buildState(1), '../../etc/passwd', new Date('2026-01-02T00:00:00Z'));
+    expect(filename).toBe('forger2-etc-passwd-2026-01-02.json');
+  });
+
+  it('rejects hand-edited rubbish rather than loading it', () => {
+    for (const junk of ['', 'not json', '{}', '{"v":1,"tick":0,"world":{},"players":{}}']) {
+      expect(importSaveFromText(junk).ok).toBe(false);
+    }
+  });
+
+  it('downloadSave warns instead of throwing when there is no DOM', () => {
+    expect(typeof document).toBe('undefined');
+    expect(() => downloadSave(buildState(1), 'ROOM')).not.toThrow();
   });
 });

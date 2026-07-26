@@ -1,0 +1,13 @@
+// winter. TilesetField block 4 is already WHITE snow terrain, so the ground layer
+// is real pack art and only the props/path need remapping.
+//
+// R5 (green) -> R4+3 lands vegetation in the pale blue-cyan end of the blue ramp;
+// R1 (brown) -> R8+2 turns bark into cold grey; R0 (sand/skin) -> R4+5 pushes the
+// widest ramp into near-white; R7 (teal/sage) -> R4+2 folds the sage greens in
+// with the blues so frozen foliage reads as one family.
+{
+  id: 'winter',
+  ground: { block: 4 },
+  path: { block: 3 },
+  map: { R5: 'R4+3', R1: 'R8+2', R0: 'R4+5', R7: 'R4+2' },
+}

@@ -1,0 +1,21 @@
+// void. Everything collapses onto the purple ramp with position preserved, which
+// keeps the original shading structure intact while obliterating local hue — the
+// look is "same world, wrong spectrum".
+//
+// `force` is the escape hatch: 3b3643 is R6's darkest entry, so a
+// position-preserving map sends dark purples to themselves and outlines stop
+// reading as outlines. Forcing it to 0a0612 (off-palette, deliberately) restores
+// the silhouette.
+//
+// The purple SpriteSheetPurple.png under Water Ripples is ALREADY void liquid in
+// the pack, so anim_void_liquid needs no derivation at all.
+{
+  id: 'void',
+  ground: { block: 1 },
+  path: { block: 2 },
+  map: {
+    R0: 'R6', R1: 'R6', R2: 'R6', R3: 'R6', R4: 'R6',
+    R5: 'R6', R7: 'R6', R8: 'R6',
+  },
+  force: { '3b3643': '0a0612' },
+}

@@ -1,0 +1,11 @@
+// graveyard. Desaturate and darken: greens slide into the sage/teal ramp one step
+// down, sand and browns collapse onto grey, and orange goes purple so torchlight
+// reads as witchlight. lightnessBias -1 darkens everything one ramp step, which
+// is what actually sells "this place is dead" more than any hue choice.
+{
+  id: 'graveyard',
+  ground: { block: 1 },
+  path: { block: 2 },
+  map: { R5: 'R7-1', R0: 'R8+0', R2: 'R6-1', R1: 'R8-1' },
+  lightnessBias: -1,
+}

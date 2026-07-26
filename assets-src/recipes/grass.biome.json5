@@ -1,0 +1,2 @@
+// grass is the reference biome: identity. The pack was drawn for it.
+{ id: 'grass', ground: { block: 2 }, path: { block: 0 }, map: {} }

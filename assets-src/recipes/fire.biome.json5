@@ -1,0 +1,10 @@
+// fire. Vegetation and sage burn to orange (R2), blues shift to red/pink (R3),
+// browns char to dark grey, and grey itself darkens two steps so ash reads as ash.
+// FREE WIN: this same LUT over Backgrounds/Animated/Water Ripples/SpriteSheet16x16.png
+// yields animated lava for nothing (see fx.map.json5, anim_lava).
+{
+  id: 'fire',
+  ground: { block: 0 },
+  path: { block: 2 },
+  map: { R5: 'R2', R7: 'R2', R4: 'R3', R1: 'R8-2', R8: 'R8-2' },
+}
