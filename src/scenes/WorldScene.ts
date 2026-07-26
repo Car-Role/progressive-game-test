@@ -1,14 +1,21 @@
 /**
  * Minimal but real world scene. The codebase ships a full headless simulation
- * (systems, state, worldgen) and generated atlases/tilesets, but no rendering
- * layer — `src/scenes` and `src/view` are empty. This scene is the bridge: it
- * loads the real packed atlases and biome tilesets, builds the 7x7 parcel world
- * from `biomeForLand`, scatters harvestable nodes, and drives a four-direction
- * animated player with WASD/arrow movement and a following camera.
+ * (systems, state, worldgen) and generated atlases, but no rendering layer —
+ * `src/scenes` and `src/view` are empty. This scene is the bridge: it loads the
+ * real packed atlases, builds the 7x7 parcel world from `biomeForLand`, scatters
+ * harvestable nodes, and drives a four-direction animated player with WASD/arrow
+ * movement and a following camera.
  *
- * It deliberately does not wire the tick simulation: that is a large integration
+ * It deliberately does not wire the tick simulation; that is a large integration
  * surface and not needed to see the game running in a browser. The scene is
  * self-contained and reads only the deterministic world layout helpers.
+ *
+ * NOTE ON GROUND RENDERING:
+ * The generated `assets/tiles/*_ground.png` files are 256x256 sheets of 256
+ * baked masks/recolor swatches used by the asset pipeline, not conventional
+ * ground tiles. Using them as a Phaser tileset produces the garbled mask output.
+ * For now the ground is drawn as solid biome colors with a subtle parcel grid,
+ * while node and player sprites come from the real packed atlases.
  */
 
 import Phaser from 'phaser';
@@ -20,19 +27,6 @@ import {
   type BiomeId,
 } from '../data/ids';
 import { biomeForLand, landCenter } from '../state/createState';
-
-const TILESETS: Record<BiomeId, { ground: string; path: string }> = {
-  grass: { ground: 'grass_ground', path: 'grass_path' },
-  desert: { ground: 'desert_ground', path: 'desert_path' },
-  winter: { ground: 'winter_ground', path: 'winter_path' },
-  graveyard: { ground: 'graveyard_ground', path: 'graveyard_path' },
-  fire: { ground: 'fire_ground', path: 'fire_path' },
-  void: { ground: 'void_ground', path: 'void_path' },
-};
-
-/** Tile indices inside each 16x16 ground sheet that read as plain ground. */
-const GROUND_TILE_INDICES = [0, 1, 2, 3, 4, 5, 16, 17, 18, 19, 20, 21];
-const PATH_TILE_INDICES = [32, 33, 34, 48, 49, 50];
 
 /** Resource node sprites (in the `fx` atlas) and their biome affinity. */
 const NODE_SPRITES: { sprite: string; biomes: BiomeId[] }[] = [
@@ -51,13 +45,27 @@ const NODE_SPRITES: { sprite: string; biomes: BiomeId[] }[] = [
   { sprite: 'tile_cinderbloom_patch', biomes: ['fire'] },
 ];
 
+const BIOME_COLORS: Record<BiomeId, string> = {
+  grass: '#4a7f4b',
+  desert: '#c89d5d',
+  winter: '#7fa8b8',
+  graveyard: '#4e5a46',
+  fire: '#a85c32',
+  void: '#463f4d',
+};
+
 const PLAYER_DIRS = ['down', 'up', 'left', 'right'] as const;
 type Dir = (typeof PLAYER_DIRS)[number];
 
 export class WorldScene extends Phaser.Scene {
   private player!: Phaser.Physics.Arcade.Sprite;
   private cursors!: Phaser.Types.Input.Keyboard.CursorKeys;
-  private wasd!: { up: Phaser.Input.Keyboard.Key; down: Phaser.Input.Keyboard.Key; left: Phaser.Input.Keyboard.Key; right: Phaser.Input.Keyboard.Key };
+  private wasd!: {
+    up: Phaser.Input.Keyboard.Key;
+    down: Phaser.Input.Keyboard.Key;
+    left: Phaser.Input.Keyboard.Key;
+    right: Phaser.Input.Keyboard.Key;
+  };
   private dir: Dir = 'down';
   private moving = false;
 
@@ -66,20 +74,13 @@ export class WorldScene extends Phaser.Scene {
   }
 
   preload(): void {
-    // Atlases (Phaser-compatible JSON hash format emitted by the asset pipeline).
+    // Atlases are Phaser-compatible JSON hash format emitted by the asset pipeline.
     this.load.atlas('actors', 'assets/atlas/actors.png', 'assets/atlas/actors.json');
     this.load.atlas('fx', 'assets/atlas/fx.png', 'assets/atlas/fx.json');
-
-    // Biome tilesets — one image per biome per layer.
-    for (const biome of Object.keys(TILESETS) as BiomeId[]) {
-      const ts = TILESETS[biome];
-      this.load.image(ts.ground, `assets/tiles/${biome}_ground.png`);
-      this.load.image(ts.path, `assets/tiles/${biome}_path.png`);
-    }
   }
 
   create(): void {
-    this.buildTilemap();
+    this.buildGround();
     this.scatterNodes();
     this.spawnPlayer();
     this.setupInput();
@@ -91,10 +92,11 @@ export class WorldScene extends Phaser.Scene {
     const v = 96;
     let vx = 0;
     let vy = 0;
-    if (this.cursors.left?.isDown || this.wasd.left.isDown) vx -= 1;
-    if (this.cursors.right?.isDown || this.wasd.right.isDown) vx += 1;
-    if (this.cursors.up?.isDown || this.wasd.up.isDown) vy -= 1;
-    if (this.cursors.down?.isDown || this.wasd.down.isDown) vy += 1;
+    const c = this.cursors;
+    if (c.left?.isDown || this.wasd.left.isDown) vx -= 1;
+    if (c.right?.isDown || this.wasd.right.isDown) vx += 1;
+    if (c.up?.isDown || this.wasd.up.isDown) vy -= 1;
+    if (c.down?.isDown || this.wasd.down.isDown) vy += 1;
 
     if (vx !== 0 && vy !== 0) {
       // Normalise diagonals so the player does not move ~1.41x faster.
@@ -112,7 +114,8 @@ export class WorldScene extends Phaser.Scene {
       return;
     }
 
-    const dir: Dir = Math.abs(vx) > Math.abs(vy) ? (vx > 0 ? 'right' : 'left') : vy > 0 ? 'down' : 'up';
+    const dir: Dir =
+      Math.abs(vx) > Math.abs(vy) ? (vx > 0 ? 'right' : 'left') : vy > 0 ? 'down' : 'up';
     this.player.setVelocity(vx * v, vy * v);
     if (dir !== this.dir || !this.moving) {
       this.dir = dir;
@@ -123,54 +126,43 @@ export class WorldScene extends Phaser.Scene {
 
   // ---------------------------------------------------------------------------
 
-  private buildTilemap(): void {
-    const mapW = LAND_GRID_SIZE * LAND_TILE_SPAN;
-    const mapH = LAND_GRID_SIZE * LAND_TILE_SPAN;
+  private buildGround(): void {
+    const worldW = LAND_GRID_SIZE * LAND_TILE_SPAN * TILE_SIZE;
+    const worldH = worldW;
 
-    const map = this.make.tilemap({
-      data: Array.from({ length: mapH }, () => Array<number>(mapW).fill(-1)),
-      tileWidth: TILE_SIZE,
-      tileHeight: TILE_SIZE,
-    });
+    const canvas = document.createElement('canvas');
+    canvas.width = worldW;
+    canvas.height = worldH;
+    const ctx = canvas.getContext('2d');
+    if (ctx === null) return;
 
-    // One layer per biome. Each layer only paints its own parcels; the rest
-    // stays empty so layers stack without overwriting each other.
-    const biomeOrder: BiomeId[] = ['grass', 'desert', 'winter', 'graveyard', 'fire', 'void'];
-    for (const biome of biomeOrder) {
-      const groundTiles = map.addTilesetImage(TILESETS[biome].ground);
-      const pathTiles = map.addTilesetImage(TILESETS[biome].path);
-      if (groundTiles === null) continue;
+    const parcel = LAND_TILE_SPAN * TILE_SIZE;
+    for (let land = 0; land < LAND_GRID_SIZE * LAND_GRID_SIZE; land++) {
+      const biome = biomeForLand(land);
+      const col = land % LAND_GRID_SIZE;
+      const row = Math.floor(land / LAND_GRID_SIZE);
+      const x = col * parcel;
+      const y = row * parcel;
 
-      const layer = map.createBlankLayer(`ground_${biome}`, groundTiles);
-      if (layer === null) continue;
-      layer.setDepth(0);
+      ctx.fillStyle = BIOME_COLORS[biome];
+      ctx.fillRect(x, y, parcel, parcel);
 
-      for (let land = 0; land < LAND_GRID_SIZE * LAND_GRID_SIZE; land++) {
-        if (biomeForLand(land) !== biome) continue;
-        const col = land % LAND_GRID_SIZE;
-        const row = Math.floor(land / LAND_GRID_SIZE);
-        const ox = col * LAND_TILE_SPAN;
-        const oy = row * LAND_TILE_SPAN;
+      // Light parcel border so the 7x7 grid is readable.
+      ctx.strokeStyle = 'rgba(0, 0, 0, 0.12)';
+      ctx.strokeRect(x, y, parcel, parcel);
 
-        for (let y = 0; y < LAND_TILE_SPAN; y++) {
-          for (let x = 0; x < LAND_TILE_SPAN; x++) {
-            // A seeded-ish per-tile pick so the ground has texture but is stable.
-            const n = (x * 7 + y * 13 + land * 31) % GROUND_TILE_INDICES.length;
-            layer.putTileAt(GROUND_TILE_INDICES[n] ?? 0, ox + x, oy + y);
-          }
-        }
-
-        // Sprinkle a few path tiles through the parcel centre.
-        if (pathTiles !== null && land === STARTING_LAND) {
-          const cx = ox + Math.floor(LAND_TILE_SPAN / 2);
-          const cy = oy + Math.floor(LAND_TILE_SPAN / 2);
-          for (let i = -2; i <= 2; i++) {
-            const idx = PATH_TILE_INDICES[(i + 2) % PATH_TILE_INDICES.length] ?? 0;
-            layer.putTileAt(idx, cx + i, cy);
-          }
+      // Per-tile noise: tiny variation so the ground does not look flat.
+      for (let ty = 0; ty < LAND_TILE_SPAN; ty++) {
+        for (let tx = 0; tx < LAND_TILE_SPAN; tx++) {
+          const n = ((land * 7 + tx * 3 + ty * 5) % 20) / 100;
+          ctx.fillStyle = `rgba(0, 0, 0, ${n})`;
+          ctx.fillRect(x + tx * TILE_SIZE, y + ty * TILE_SIZE, TILE_SIZE, TILE_SIZE);
         }
       }
     }
+
+    this.textures.addCanvas('ground', canvas);
+    this.add.image(0, 0, 'ground').setOrigin(0, 0).setDepth(-1000);
   }
 
   private scatterNodes(): void {
@@ -238,7 +230,12 @@ export class WorldScene extends Phaser.Scene {
       });
     }
 
-    this.player = this.physics.add.sprite(spawn.x, spawn.y, 'actors', 'npc_player_red_idle_down0');
+    this.player = this.physics.add.sprite(
+      spawn.x,
+      spawn.y,
+      'actors',
+      'npc_player_red_idle_down0',
+    );
     this.player.setOrigin(0.5, 0.8);
     this.player.setCollideWorldBounds(true);
     this.player.setDepth(spawn.y);
