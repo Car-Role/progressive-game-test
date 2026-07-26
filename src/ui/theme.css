@@ -1,0 +1,396 @@
+/*
+ * Design tokens and base UI styling. FROZEN after Wave 0 — panel agents use
+ * only the custom properties declared here and request additions rather than
+ * inventing their own, so twelve independently-written panels still look like
+ * one game.
+ *
+ * Accessibility is handled at this layer on purpose. Colourblind palettes are
+ * property overrides, reduced motion is a media query plus an explicit opt-in,
+ * and both therefore apply to every panel without any panel knowing about them.
+ * That is the concrete payoff of choosing DOM over canvas for the UI.
+ */
+
+:root {
+  /* Palette, sampled from the art pack's own ramps so UI and world agree. */
+  --c-bg: #141b1b;
+  --c-panel: #4e484a;
+  --c-panel-dark: #2a2628;
+  --c-panel-light: #695953;
+  --c-border: #90775e;
+  --c-border-light: #b3957f;
+  --c-text: #f2eaf1;
+  --c-text-dim: #b8dce5;
+  --c-text-faint: #8e7c73;
+
+  --c-accent: #ffad5d;
+  --c-accent-dark: #d78b4a;
+  --c-good: #74a334;
+  --c-warn: #ef914f;
+  --c-bad: #e0394c;
+  --c-info: #79b8ce;
+  --c-magic: #a5608b;
+  --c-gold: #ffe18d;
+
+  /* Semantic bars. */
+  --c-health: #e0394c;
+  --c-energy: #71ddee;
+  --c-xp: #adbc3a;
+  --c-progress: #ffcb8d;
+
+  /* Rarity/tier ramp, used by item borders and tooltips. */
+  --c-tier-0: #8e7c73;
+  --c-tier-1: #74a334;
+  --c-tier-2: #79b8ce;
+  --c-tier-3: #a5608b;
+  --c-tier-4: #ffad5d;
+  --c-tier-5: #ffe18d;
+
+  /* Spacing scale. Multiples of 4 keep everything on the pixel grid. */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+
+  --radius: 3px;
+  --border-w: 2px;
+  --slot-size: 40px;
+
+  --font: 'Pixel Operator', 'Courier New', ui-monospace, monospace;
+  --fs-sm: 11px;
+  --fs-base: 13px;
+  --fs-lg: 16px;
+  --fs-xl: 20px;
+
+  --z-hud: 10;
+  --z-panel: 20;
+  --z-modal: 30;
+  --z-tooltip: 40;
+
+  --dur-fast: 90ms;
+  --dur: 160ms;
+}
+
+/* Colourblind palettes. Each remaps only the hues that carry meaning, leaving
+ * the neutral chrome alone — recolouring everything is what makes most
+ * colourblind modes look broken rather than accessible. */
+:root[data-colorblind='protanopia'] {
+  --c-bad: #d6a100;
+  --c-good: #0d6efd;
+  --c-health: #d6a100;
+  --c-xp: #6ea8fe;
+}
+:root[data-colorblind='deuteranopia'] {
+  --c-bad: #e08a00;
+  --c-good: #2f7ed8;
+  --c-health: #e08a00;
+  --c-xp: #7fb2f0;
+}
+:root[data-colorblind='tritanopia'] {
+  --c-bad: #e0394c;
+  --c-good: #6f42c1;
+  --c-info: #e0709c;
+  --c-energy: #c58af0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  /* Pixel art must never be smoothed by the browser. */
+  image-rendering: pixelated;
+  -webkit-font-smoothing: none;
+}
+
+#game-root {
+  position: fixed;
+  inset: 0;
+}
+
+#game-root canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+
+/* The overlay is inert by default; individual panels opt back in. Without this,
+ * a full-screen overlay would swallow every click meant for the world. */
+#ui-root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-panel);
+  pointer-events: none;
+  display: contents;
+}
+
+#ui-root .panel {
+  pointer-events: auto;
+}
+
+/* Screen-reader-only, for the aria-live announcer. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Panels
+   -------------------------------------------------------------------------- */
+
+.panel {
+  position: absolute;
+  background: var(--c-panel);
+  border: var(--border-w) solid var(--c-border);
+  border-radius: var(--radius);
+  box-shadow:
+    0 0 0 2px var(--c-panel-dark),
+    0 6px 18px rgb(0 0 0 / 55%);
+  padding: var(--s-4);
+  color: var(--c-text);
+}
+
+.panel[role='dialog'] {
+  z-index: var(--z-modal);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  max-width: min(920px, 94vw);
+  max-height: 90vh;
+  overflow: auto;
+}
+
+/* Dim the world behind an open modal, so focus is unambiguous. */
+#ui-root.has-modal::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: rgb(10 6 18 / 55%);
+  z-index: var(--z-panel);
+  pointer-events: auto;
+}
+
+.panel-title {
+  margin: 0 0 var(--s-3);
+  font-size: var(--fs-xl);
+  color: var(--c-accent);
+  letter-spacing: 0.04em;
+}
+
+.panel-subtitle {
+  color: var(--c-text-dim);
+  font-size: var(--fs-sm);
+  margin: 0 0 var(--s-3);
+}
+
+/* --------------------------------------------------------------------------
+   Controls
+   -------------------------------------------------------------------------- */
+
+.btn {
+  font: inherit;
+  color: var(--c-text);
+  background: var(--c-panel-light);
+  border: var(--border-w) solid var(--c-border);
+  border-radius: var(--radius);
+  padding: var(--s-2) var(--s-3);
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) linear,
+    transform var(--dur-fast) linear;
+}
+
+.btn:hover:not(.is-disabled) {
+  background: var(--c-border);
+}
+
+.btn:active:not(.is-disabled) {
+  transform: translateY(1px);
+}
+
+/* Disabled controls stay focusable and keep their tooltip, so a player can
+ * always find out WHY something is unavailable rather than being stonewalled. */
+.btn.is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--c-accent-dark);
+  border-color: var(--c-accent);
+}
+
+.btn-danger {
+  background: var(--c-bad);
+  border-color: var(--c-bad);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+  color: var(--c-text);
+  background: var(--c-panel-dark);
+  border: var(--border-w) solid var(--c-border);
+  border-radius: var(--radius);
+  padding: var(--s-1) var(--s-2);
+}
+
+/* --------------------------------------------------------------------------
+   Slots, icons, bars
+   -------------------------------------------------------------------------- */
+
+.slot {
+  position: relative;
+  width: var(--slot-size);
+  height: var(--slot-size);
+  background: var(--c-panel-dark);
+  border: var(--border-w) solid var(--c-border);
+  border-radius: var(--radius);
+  display: grid;
+  place-items: center;
+}
+
+.slot.is-empty {
+  opacity: 0.6;
+}
+
+.slot.is-selected {
+  border-color: var(--c-accent);
+  box-shadow: 0 0 0 2px var(--c-accent);
+}
+
+.slot .count {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  font-size: var(--fs-sm);
+  color: var(--c-gold);
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* Atlas-backed icon. `background-position` is set inline from the manifest, so
+ * the DOM and the canvas share one spritesheet rather than duplicating it. */
+.icon {
+  display: inline-block;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
+
+.bar {
+  position: relative;
+  height: 12px;
+  background: var(--c-panel-dark);
+  border: var(--border-w) solid var(--c-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-width: 90px;
+}
+
+.bar-fill {
+  height: 100%;
+  background: var(--c-progress);
+  transition: width var(--dur) linear;
+}
+
+.bar-health .bar-fill { background: var(--c-health); }
+.bar-energy .bar-fill { background: var(--c-energy); }
+.bar-xp .bar-fill { background: var(--c-xp); }
+
+.bar-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-sm);
+  text-shadow: 1px 1px 0 #000;
+}
+
+/* --------------------------------------------------------------------------
+   Tooltip — one singleton element, driven by [data-tip]
+   -------------------------------------------------------------------------- */
+
+#tooltip-root {
+  position: fixed;
+  z-index: var(--z-tooltip);
+  max-width: 300px;
+  padding: var(--s-2) var(--s-3);
+  background: var(--c-panel-dark);
+  border: var(--border-w) solid var(--c-border-light);
+  border-radius: var(--radius);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast) linear;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 60%);
+}
+
+#tooltip-root.is-visible {
+  opacity: 1;
+}
+
+.tip-name { color: var(--c-accent); font-size: var(--fs-lg); }
+.tip-desc { color: var(--c-text-dim); margin-top: var(--s-1); }
+.tip-mods { margin-top: var(--s-2); }
+.tip-mod { color: var(--c-good); }
+.tip-mod.is-negative { color: var(--c-bad); }
+.tip-source { margin-top: var(--s-2); color: var(--c-text-faint); font-size: var(--fs-sm); }
+
+/* --------------------------------------------------------------------------
+   Reduced motion
+   -------------------------------------------------------------------------- */
+
+/*
+ * Honour the OS preference by default, and let the in-game setting force it via
+ * [data-reduced-motion] — which must win in both directions, since a player who
+ * explicitly enables animation should get it even if their OS says otherwise.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+:root[data-reduced-motion='true'] *,
+:root[data-reduced-motion='true'] *::before,
+:root[data-reduced-motion='true'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+:root[data-reduced-motion='false'] *,
+:root[data-reduced-motion='false'] *::before,
+:root[data-reduced-motion='false'] *::after {
+  animation-duration: revert;
+  transition-duration: revert;
+}
