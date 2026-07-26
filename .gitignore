@@ -21,3 +21,4 @@ Thumbs.db
 !.vscode/extensions.json
 .env
 .env.*
+tools/assets/.scratch/
