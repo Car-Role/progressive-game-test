@@ -399,12 +399,20 @@ export function cumulativePerks(id: ItemId, l: DefLookup = lookup): Modifier[] {
   const chain: readonly ItemId[] = TOOL_CHAINS[def.chain];
   const out: Modifier[] = [];
   const top = Math.min(def.tier, chain.length - 1);
+  let sawSelf = false;
   for (let i = 0; i <= top; i++) {
     const at = chain[i];
     if (at === undefined) continue;
+    if (at === id) sawSelf = true;
     const lower = at === id ? def : l.tool(at);
     if (lower !== undefined) out.push(...lower.perks);
   }
+  // A tool that is not a member of its declared chain still contributes its OWN
+  // perks. Without this the loop above silently drops them, because it only ever
+  // visits chain members — which made the five elemental rods (dungeon rewards,
+  // in no chain) unable to carry a perk at all, and did so invisibly rather than
+  // as an error. Inheritance is a chain property; a tool's own perks are not.
+  if (!sawSelf) out.push(...def.perks);
   return out;
 }
 
