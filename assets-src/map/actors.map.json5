@@ -1,0 +1,271 @@
+// Characters: 6 player skins, 16 regular enemies, 11 NPCs.
+//
+// UNIFORM ACTOR CONTRACT (verified against Monster/Skull, diff == 0):
+//   X axis = direction, Y axis = animation frame
+//   direction order is [down, up, left, right]
+//   the `right` column is a PIXEL-EXACT MIRROR of `left`
+// so the build drops the right column and records `mirrorRight: true` in ANIMS
+// for the runtime to satisfy with `flipX`. That is a free 25% off every actor
+// sheet, and `build.mjs` re-proves the mirror per sheet rather than trusting this
+// comment — if upstream ever draws a genuine right-facing column, the assertion
+// fires instead of silently throwing away real art.
+//
+// FILENAMES ARE INCONSISTENT and must never be globbed: Skull/SkullBlue/Spirit/
+// Flam/SpiderRed/BlueBat use `SpriteSheet.png`, while Slime uses `Slime.png`,
+// Larva `Larva.png`, Eye `Eye.png`, Snake `Snake.png`, and Mushroom is lowercase
+// `mushroom.png`. Directories `Bat` and `Spider` are decoys with no usable sheet
+// (the real art is BlueBat / YellowsBat / SpiderRed / SpiderYellow). Every entry
+// therefore requires an explicit `src` and assertion 1 fails the build on typos.
+//
+//   grid   {fw,fh,dirs,frames} -> asserts w === fw*dirs && h === fh*frames
+//   actor+clip+fps  registers the entry in ANIMS
+{
+  // ---------------------------------------------------------------------------
+  // Player skins. `SeparateAnim/` is preferred over the 64x112 combined
+  // SpriteSheet because the row semantics of the combined sheet are undocumented,
+  // whereas Walk.png is unambiguously 4 dirs x 4 frames.
+  // ---------------------------------------------------------------------------
+  npc_player_green: {
+    src: 'ninja-adventure/Actor/Character/NinjaGreen/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'player_green', clip: 'walk', fps: 8,
+  },
+  npc_player_green_idle: {
+    src: 'ninja-adventure/Actor/Character/NinjaGreen/SeparateAnim/Idle.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 1 }, atlas: 'actors',
+    actor: 'player_green', clip: 'idle', fps: 1,
+  },
+  npc_player_green_attack: {
+    src: 'ninja-adventure/Actor/Character/NinjaGreen/SeparateAnim/Attack.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 1 }, atlas: 'actors',
+    actor: 'player_green', clip: 'attack', fps: 12,
+  },
+
+  npc_player_red: {
+    src: 'ninja-adventure/Actor/Character/NinjaRed/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'player_red', clip: 'walk', fps: 8,
+  },
+  npc_player_red_idle: {
+    src: 'ninja-adventure/Actor/Character/NinjaRed/SeparateAnim/Idle.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 1 }, atlas: 'actors',
+    actor: 'player_red', clip: 'idle', fps: 1,
+  },
+  npc_player_red_attack: {
+    src: 'ninja-adventure/Actor/Character/NinjaRed/SeparateAnim/Attack.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 1 }, atlas: 'actors',
+    actor: 'player_red', clip: 'attack', fps: 12,
+  },
+
+  npc_player_blue: {
+    src: 'ninja-adventure/Actor/Character/NinjaBlue/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'player_blue', clip: 'walk', fps: 8,
+  },
+  npc_player_blue_idle: {
+    src: 'ninja-adventure/Actor/Character/NinjaBlue/SeparateAnim/Idle.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 1 }, atlas: 'actors',
+    actor: 'player_blue', clip: 'idle', fps: 1,
+  },
+  npc_player_blue_attack: {
+    src: 'ninja-adventure/Actor/Character/NinjaBlue/SeparateAnim/Attack.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 1 }, atlas: 'actors',
+    actor: 'player_blue', clip: 'attack', fps: 12,
+  },
+
+  npc_player_yellow: {
+    src: 'ninja-adventure/Actor/Character/NinjaYellow/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'player_yellow', clip: 'walk', fps: 8,
+  },
+  npc_player_yellow_idle: {
+    src: 'ninja-adventure/Actor/Character/NinjaYellow/SeparateAnim/Idle.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 1 }, atlas: 'actors',
+    actor: 'player_yellow', clip: 'idle', fps: 1,
+  },
+  npc_player_yellow_attack: {
+    src: 'ninja-adventure/Actor/Character/NinjaYellow/SeparateAnim/Attack.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 1 }, atlas: 'actors',
+    actor: 'player_yellow', clip: 'attack', fps: 12,
+  },
+
+  npc_player_eskimo: {
+    src: 'ninja-adventure/Actor/Character/Eskimo/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'player_eskimo', clip: 'walk', fps: 8,
+  },
+  npc_player_eskimo_idle: {
+    src: 'ninja-adventure/Actor/Character/Eskimo/SeparateAnim/Idle.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 1 }, atlas: 'actors',
+    actor: 'player_eskimo', clip: 'idle', fps: 1,
+  },
+  npc_player_eskimo_attack: {
+    src: 'ninja-adventure/Actor/Character/Eskimo/SeparateAnim/Attack.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 1 }, atlas: 'actors',
+    actor: 'player_eskimo', clip: 'attack', fps: 12,
+  },
+
+  npc_player_princess: {
+    src: 'ninja-adventure/Actor/Character/Princess/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'player_princess', clip: 'walk', fps: 8,
+  },
+  npc_player_princess_idle: {
+    src: 'ninja-adventure/Actor/Character/Princess/SeparateAnim/Idle.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 1 }, atlas: 'actors',
+    actor: 'player_princess', clip: 'idle', fps: 1,
+  },
+  npc_player_princess_attack: {
+    src: 'ninja-adventure/Actor/Character/Princess/SeparateAnim/Attack.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 1 }, atlas: 'actors',
+    actor: 'player_princess', clip: 'attack', fps: 12,
+  },
+
+  // ---------------------------------------------------------------------------
+  // Regular enemies. 14 of 16 are real distinct pack monsters.
+  // ---------------------------------------------------------------------------
+  mon_slime: {
+    src: 'ninja-adventure/Actor/Monster/Slime/Slime.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'slime', clip: 'walk', fps: 6,
+  },
+  mon_frost_slime: {
+    src: 'ninja-adventure/Actor/Monster/Slime2/Slime2.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'frost_slime', clip: 'walk', fps: 6,
+  },
+  mon_larva: {
+    src: 'ninja-adventure/Actor/Monster/Larva/Larva.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'larva', clip: 'walk', fps: 6,
+  },
+  mon_skeleton: {
+    src: 'ninja-adventure/Actor/Monster/Skull/SpriteSheet.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'skeleton', clip: 'walk', fps: 6,
+  },
+  mon_skeleton_archer: {
+    src: 'ninja-adventure/Actor/Monster/SkullBlue/SpriteSheet.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'skeleton_archer', clip: 'walk', fps: 6,
+  },
+  mon_ghost: {
+    src: 'ninja-adventure/Actor/Monster/Spirit/SpriteSheet.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'ghost', clip: 'walk', fps: 5,
+  },
+  mon_void_spirit: {
+    src: 'ninja-adventure/Actor/Monster/Spirit2/SpriteSheet.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'void_spirit', clip: 'walk', fps: 5,
+  },
+  // The only "demon" with a full 4-dir walk lives under Character/, not Monster/.
+  mon_demon: {
+    src: 'ninja-adventure/Actor/Character/DemonRed/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'demon', clip: 'walk', fps: 8,
+  },
+  mon_flaming_skull: {
+    src: 'ninja-adventure/Actor/Monster/Flam/SpriteSheet.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'flaming_skull', clip: 'walk', fps: 8,
+  },
+  mon_fire_elemental: {
+    src: 'ninja-adventure/Actor/Monster/Flam2/SpriteSheet.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'fire_elemental', clip: 'walk', fps: 8,
+  },
+  mon_watcher: {
+    src: 'ninja-adventure/Actor/Monster/Eye/Eye.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'watcher', clip: 'walk', fps: 6,
+  },
+  mon_sand_snake: {
+    src: 'ninja-adventure/Actor/Monster/Snake/Snake.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'sand_snake', clip: 'walk', fps: 6,
+  },
+  mon_scorpion: {
+    src: 'ninja-adventure/Actor/Monster/SpiderRed/SpriteSheet.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'scorpion', clip: 'walk', fps: 8,
+  },
+  mon_ice_bat: {
+    src: 'ninja-adventure/Actor/Monster/BlueBat/SpriteSheet.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'ice_bat', clip: 'walk', fps: 10,
+  },
+  // Animal sheets are NOT 4-dir grids. WildBoar is 34x16 == 2 frames of
+  // SEVENTEEN pixels, which no height-derived guess would ever produce; declared
+  // explicitly, and assertion 4 checks 17*2 === 34.
+  mon_wild_boar: {
+    src: 'ninja-adventure/Actor/Animal/WildBoar/SpriteSheet.png',
+    strip: { fw: 17, fh: 16, frames: 2 }, atlas: 'actors',
+    actor: 'wild_boar', clip: 'walk', fps: 8,
+  },
+  mon_undead_boar: {
+    src: 'ninja-adventure/Actor/Animal/WildBoar/SpriteSheet.png',
+    strip: { fw: 17, fh: 16, frames: 2 }, atlas: 'actors', lut: 'graveyard',
+    actor: 'undead_boar', clip: 'walk', fps: 7,
+  },
+
+  // ---------------------------------------------------------------------------
+  // NPCs. All 11 are distinct pack characters; only the snowman is derived
+  // (a Statue recoloured to snow-white, because the pack has no snowman).
+  // ---------------------------------------------------------------------------
+  npc_old_man: {
+    src: 'ninja-adventure/Actor/Character/OldMan/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'old_man', clip: 'walk', fps: 6,
+  },
+  npc_druid: {
+    src: 'ninja-adventure/Actor/Character/Shaman/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'druid', clip: 'walk', fps: 6,
+  },
+  npc_fairy: {
+    src: 'ninja-adventure/Actor/Character/EggGirl/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'fairy', clip: 'walk', fps: 8,
+  },
+  npc_archaeologist: {
+    src: 'ninja-adventure/Actor/Character/Inspector/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'archaeologist', clip: 'walk', fps: 6,
+  },
+  npc_desert_nomad: {
+    src: 'ninja-adventure/Actor/Character/Sultan/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'desert_nomad', clip: 'walk', fps: 6,
+  },
+  npc_ice_maiden: {
+    src: 'ninja-adventure/Actor/Character/Woman/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors', tint: '#b8dce5',
+    actor: 'ice_maiden', clip: 'walk', fps: 6,
+  },
+  npc_snowman: {
+    src: 'ninja-adventure/Actor/Character/Statue/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors', tint: '#f2eaf1',
+    actor: 'snowman', clip: 'walk', fps: 4,
+  },
+  npc_gravedigger: {
+    src: 'ninja-adventure/Actor/Character/Skeleton/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'gravedigger', clip: 'walk', fps: 6,
+  },
+  npc_fire_priest: {
+    src: 'ninja-adventure/Actor/Character/Monk/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'fire_priest', clip: 'walk', fps: 6,
+  },
+  npc_secret_merchant: {
+    src: 'ninja-adventure/Actor/Character/Noble/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'secret_merchant', clip: 'walk', fps: 6,
+  },
+  npc_museum_curator: {
+    src: 'ninja-adventure/Actor/Character/OldMan2/SeparateAnim/Walk.png',
+    grid: { fw: 16, fh: 16, dirs: 4, frames: 4 }, atlas: 'actors',
+    actor: 'museum_curator', clip: 'walk', fps: 6,
+  },
+}

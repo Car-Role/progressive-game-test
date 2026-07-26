@@ -9,13 +9,11 @@
  *     staging key, are read back and checksum-verified, and only then replace the
  *     live key. The whole guarantee lives in the *ordering* of `save()`, which is
  *     documented step by step there.
- *  2. Rolling backups (`BALANCE.save.backupSlots`), so one bad world state — a
- *     NaN that slipped past validation into the previous save, say — cannot take
- *     every generation with it.
- *  3. `load()` recovers automatically from the newest backup that validates, and
- *     reports which one it used. Silent recovery is good; unexplained recovery is
- *     not, because a player who is quietly rolled back four minutes and not told
- *     will report it as data loss.
+ *  2. Rolling backups (`BALANCE.save.backupSlots`), so one bad world state cannot
+ *     take every generation with it.
+ *  3. `load()` recovers from the newest backup that validates, and reports which
+ *     one it used. Silent recovery is good; unexplained recovery is not — a player
+ *     quietly rolled back four minutes will report it as data loss.
  *
  * There is no second serializer here. Everything goes through `toSnapshot` /
  * `fromSnapshot` in `src/state/serialize.ts`; this file is storage around that.

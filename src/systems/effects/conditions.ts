@@ -31,12 +31,15 @@ import type { PlayerState, QuestProgress } from '../../state/PlayerState';
  * a second copy of this expression would produce.
  *
  * `timeOfDay` is 0..1 with 0 = dawn, so night is the final `nightFraction` of
- * the day and the boundary is inclusive at its start. The modulo keeps a value
- * that has drifted outside 0..1 (or arrived negative from a malformed peer
- * snapshot) on the same wheel rather than producing an arbitrary answer.
+ * the day and the boundary is inclusive at its start. A value that has drifted
+ * outside 0..1 (or arrived negative from a malformed peer snapshot) is folded
+ * back onto the wheel rather than producing an arbitrary answer — but only when
+ * it is actually out of range, because the fold is not bit-exact and would
+ * otherwise move a value sitting precisely on the boundary.
  */
 export function isNight(world: Pick<WorldState, 'timeOfDay'>): boolean {
-  const t = ((world.timeOfDay % 1) + 1) % 1;
+  const raw = world.timeOfDay;
+  const t = raw >= 0 && raw < 1 ? raw : ((raw % 1) + 1) % 1;
   return t >= 1 - BALANCE.world.nightFraction;
 }
 

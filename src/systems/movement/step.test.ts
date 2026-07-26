@@ -8,10 +8,13 @@ import {
   stepMove,
   type SolidAt,
 } from './step';
+import type { Dir } from '../../core/types';
 import { LAND_GRID_SIZE, LAND_TILE_SPAN, TILE_SIZE } from '../../data/ids';
 
 const open: SolidAt = () => false;
-const at = (x: number, y: number) => ({ x, y, facing: 'down' as const });
+// `facing` is widened to Dir rather than the literal 'down', so a result can be
+// fed straight back in when replaying a sequence of inputs.
+const at = (x: number, y: number): { x: number; y: number; facing: Dir } => ({ x, y, facing: 'down' });
 const WORLD_PX = LAND_GRID_SIZE * LAND_TILE_SPAN * TILE_SIZE;
 
 describe('normalizeInput', () => {

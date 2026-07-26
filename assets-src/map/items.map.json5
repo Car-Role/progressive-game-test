@@ -1,0 +1,304 @@
+// Inventory art: resources, food, potions, scrolls, tools, weapons, key items,
+// archaeology finds, sigils, accessories.
+//
+// THE FRAME-NAME CONTRACT. Mapping is EXPLICIT, never inferred from filenames.
+// `Items/Resource/BarIron.png -> res_bar_iron` would be inferable; `res_iron_ore`
+// is not, because the pack ships smelted BARS and the game needs raw ORE. That
+// gap is semantic, it is human work, and it belongs in a reviewable diff rather
+// than in a heuristic that quietly guesses wrong.
+//
+// Names are mechanical: `<domain>_<id>` where `<id>` is verbatim from
+// src/data/ids. So a data agent writing ResourceDef for 'iron_ore' knows the
+// sprite is `res_iron_ore` without consulting anything. Redundant-looking names
+// like `potion_healing_potion` are deliberate — predictability beats brevity
+// when fourteen agents are authoring tables concurrently.
+//
+//   src   vendor-relative source PNG (must exist; assertion 1)
+//   rect  {x,y,w,h} sub-rectangle of src
+//   tint  collapse onto the palette ramp owning this colour  -> origin 'derived'
+//   lut   apply a committed biome LUT                        -> origin 'derived'
+//   proc  no source art exists; the runtime draws it         -> origin 'procedural'
+{
+  // ---------------------------------------------------------------------------
+  // Basic resources
+  // ---------------------------------------------------------------------------
+  res_wood:    { src: 'ninja-adventure/Items/Resource/Branch.png', atlas: 'items' },
+  res_stone:   { src: 'ninja-adventure/Items/Resource/Rock.png', atlas: 'items' },
+  res_fiber:   { src: 'ninja-adventure/Items/Resource/Grass.png', atlas: 'items' },
+  res_berries: { src: 'ninja-adventure/Items/Food/Nut.png', atlas: 'items' },
+  // Loose granular piles: the pack has no clay or sand ITEM icon, and tinting a
+  // rock silhouette brown reads as "brown rock", not clay. Honest procedural.
+  res_clay:    { proc: 'pile', tint: '#a3754e' },
+  res_sand:    { proc: 'pile', tint: '#ffcb8d' },
+  res_flowers: { src: 'ninja-adventure/Items/Resource/Grass.png', atlas: 'items', tint: '#d3a2c0' },
+
+  // ---------------------------------------------------------------------------
+  // Ores. One rock silhouette, one declared tint per metal. The pack ships bars
+  // only, so every ore here is necessarily derived.
+  // ---------------------------------------------------------------------------
+  res_coal:        { src: 'ninja-adventure/Items/Resource/Rock.png', atlas: 'items', tint: '#141b1b' },
+  res_copper_ore:  { src: 'ninja-adventure/Items/Resource/Rock.png', atlas: 'items', tint: '#c8966b' },
+  res_iron_ore:    { src: 'ninja-adventure/Items/Resource/Rock.png', atlas: 'items', tint: '#8e7c73' },
+  res_silver_ore:  { src: 'ninja-adventure/Items/Resource/Rock.png', atlas: 'items', tint: '#abc2bc' },
+  res_gold_ore:    { src: 'ninja-adventure/Items/Resource/Rock.png', atlas: 'items', tint: '#ffe18d' },
+  res_mithril_ore: { src: 'ninja-adventure/Items/Resource/Rock.png', atlas: 'items', tint: '#71ddee' },
+
+  // ---------------------------------------------------------------------------
+  // Gems — four distinct pack sprites, no derivation needed.
+  // ---------------------------------------------------------------------------
+  res_ruby:     { src: 'ninja-adventure/Items/Resource/GemRed.png', atlas: 'items' },
+  res_emerald:  { src: 'ninja-adventure/Items/Resource/GemGreen.png', atlas: 'items' },
+  res_topaz:    { src: 'ninja-adventure/Items/Resource/GemYellow.png', atlas: 'items' },
+  res_amethyst: { src: 'ninja-adventure/Items/Resource/GemPurple.png', atlas: 'items' },
+
+  // ---------------------------------------------------------------------------
+  // Enemy drops
+  // ---------------------------------------------------------------------------
+  res_jelly:      { src: 'ninja-adventure/Items/Potion/MilkPot.png', atlas: 'items', tint: '#74a334' },
+  res_bone:       { src: 'ninja-adventure/Items/Weapons/Bone/Sprite.png', atlas: 'items' },
+  res_demon_horn: { src: 'ninja-adventure/Items/Weapons/Bone/Sprite.png', atlas: 'items', tint: '#d14b34' },
+  res_ectoplasm:  { src: 'ninja-adventure/Items/Potion/WaterPot.png', atlas: 'items', tint: '#8feff1' },
+  res_void_shard: { src: 'ninja-adventure/Items/Resource/GemPurple.png', atlas: 'items', lut: 'void' },
+
+  // ---------------------------------------------------------------------------
+  // Crops
+  // ---------------------------------------------------------------------------
+  res_beet:       { src: 'ninja-adventure/Items/Food/Nut2.png', atlas: 'items', tint: '#a5608b' },
+  res_wheat:      { src: 'ninja-adventure/Items/Food/TeaLeaf.png', atlas: 'items', tint: '#ffe18d' },
+  res_cotton:     { src: 'ninja-adventure/Items/Food/SeedLargeWhite.png', atlas: 'items' },
+  res_pumpkin:    { src: 'ninja-adventure/Items/Object/Gourd.png', atlas: 'items' },
+  res_nightshade: { src: 'ninja-adventure/Items/Food/Nut.png', atlas: 'items', tint: '#543c52' },
+
+  // ---------------------------------------------------------------------------
+  // Biome-gated foraged resources
+  // ---------------------------------------------------------------------------
+  res_cactus_fruit: { src: 'ninja-adventure/Items/Food/Nut2.png', atlas: 'items', tint: '#e46d3a' },
+  res_hot_pepper:   { src: 'ninja-adventure/Items/Food/Nut2.png', atlas: 'items', tint: '#d14b34' },
+  res_crystal:      { src: 'ninja-adventure/Items/Resource/GemGreen.png', atlas: 'items', tint: '#71ddee' },
+  res_lavender:     { src: 'ninja-adventure/Items/Food/TeaLeaf.png', atlas: 'items', tint: '#d3a2c0' },
+  res_cinderbloom:  { src: 'ninja-adventure/Items/Food/TeaLeaf.png', atlas: 'items', tint: '#e46d3a' },
+  res_voidstone:    { src: 'ninja-adventure/Items/Resource/Rock.png', atlas: 'items', lut: 'void' },
+  res_void_rose:    { src: 'ninja-adventure/Items/Food/TeaLeaf.png', atlas: 'items', lut: 'void' },
+  res_uranium:      { src: 'ninja-adventure/Items/Resource/GemGreen.png', atlas: 'items', tint: '#adbc3a' },
+  res_onyx_relic:   { src: 'ninja-adventure/Items/Treasure/GoldCup.png', atlas: 'items', tint: '#3b3643' },
+
+  // ---------------------------------------------------------------------------
+  // Fish
+  // ---------------------------------------------------------------------------
+  res_fish:      { src: 'ninja-adventure/Items/Food/Fish.png', atlas: 'items' },
+  res_squid:     { src: 'ninja-adventure/Items/Food/Calamari.png', atlas: 'items' },
+  res_jellyfish: { src: 'ninja-adventure/Items/Food/Octopus.png', atlas: 'items', tint: '#d3a2c0' },
+
+  // ---------------------------------------------------------------------------
+  // Crafted materials. The six pack bars carry the smelted metals directly;
+  // BarPurple doubles as royal_steel because it is already a non-metal hue.
+  // ---------------------------------------------------------------------------
+  res_brick:        { src: 'ninja-adventure/Items/Resource/BarCopper.png', atlas: 'items', tint: '#a3754e' },
+  res_glass:        { src: 'ninja-adventure/Items/Potion/EmptyPot.png', atlas: 'items' },
+  res_copper_bar:   { src: 'ninja-adventure/Items/Resource/BarCopper.png', atlas: 'items' },
+  res_iron_bar:     { src: 'ninja-adventure/Items/Resource/BarIron.png', atlas: 'items' },
+  res_silver_bar:   { src: 'ninja-adventure/Items/Resource/BarSilver.png', atlas: 'items' },
+  res_gold_bar:     { src: 'ninja-adventure/Items/Resource/BarGold.png', atlas: 'items' },
+  res_steel_bar:    { src: 'ninja-adventure/Items/Resource/BarSilver.png', atlas: 'items', tint: '#695953' },
+  res_mithril_bar:  { src: 'ninja-adventure/Items/Resource/BarMithril.png', atlas: 'items' },
+  res_thread:       { src: 'ninja-adventure/Items/Food/SeedLargeWhite.png', atlas: 'items', tint: '#eecf9b' },
+  res_cloth:        { src: 'ninja-adventure/Items/Object/Bag.png', atlas: 'items', tint: '#b8dce5' },
+  res_leather:      { src: 'ninja-adventure/Items/Object/Bag.png', atlas: 'items', tint: '#965340' },
+  res_paper:        { src: 'ninja-adventure/Items/Scroll/ScrollEmpty.png', atlas: 'items' },
+  res_plank:        { src: 'ninja-adventure/Items/Resource/Branch.png', atlas: 'items', tint: '#bd7959' },
+  res_royal_steel:  { src: 'ninja-adventure/Items/Resource/BarPurple.png', atlas: 'items' },
+  res_royal_cloth:  { src: 'ninja-adventure/Items/Object/Bag.png', atlas: 'items', tint: '#8f3e56' },
+  res_electronics:  { src: 'ninja-adventure/Items/Resource/BarPurple.png', atlas: 'items', tint: '#adbc3a' },
+  res_plastic:      { src: 'ninja-adventure/Items/Potion/WaterPot.png', atlas: 'items', tint: '#b8dce5' },
+  res_fiberglass:   { src: 'ninja-adventure/Items/Potion/EmptyPot.png', atlas: 'items', tint: '#8feff1' },
+  res_nuclear_machinery:  { src: 'ninja-adventure/Items/Object/Hourglass.png', atlas: 'items', tint: '#adbc3a' },
+  res_nuclear_fuel_cell:  { src: 'ninja-adventure/Items/Potion/LifePot.png', atlas: 'items', tint: '#adbc3a' },
+  res_void_steel:   { src: 'ninja-adventure/Items/Resource/BarPurple.png', atlas: 'items', lut: 'void' },
+  res_cosmic_steel: { src: 'ninja-adventure/Items/Resource/BarMithril.png', atlas: 'items', tint: '#d3a2c0' },
+  res_spirit_orb:   { src: 'ninja-adventure/Items/Resource/GemPurple.png', atlas: 'items', tint: '#8feff1' },
+
+  // ---------------------------------------------------------------------------
+  // Seeds — five distinct pack sprites.
+  // ---------------------------------------------------------------------------
+  res_beet_seed:       { src: 'ninja-adventure/Items/Food/Seed1.png', atlas: 'items' },
+  res_wheat_seed:      { src: 'ninja-adventure/Items/Food/Seed2.png', atlas: 'items' },
+  res_cotton_seed:     { src: 'ninja-adventure/Items/Food/Seed3.png', atlas: 'items' },
+  res_pumpkin_seed:    { src: 'ninja-adventure/Items/Food/SeedBig1.png', atlas: 'items' },
+  res_nightshade_seed: { src: 'ninja-adventure/Items/Food/SeedBig2.png', atlas: 'items' },
+
+  // ---------------------------------------------------------------------------
+  // Food
+  // ---------------------------------------------------------------------------
+  food_cooked_meat:    { src: 'ninja-adventure/Items/Food/Beaf.png', atlas: 'items' },
+  food_raw_meat:       { src: 'ninja-adventure/Items/Food/Meat.png', atlas: 'items' },
+  food_bread:          { src: 'ninja-adventure/Items/Food/Onigiri.png', atlas: 'items' },
+  food_cooked_fish:    { src: 'ninja-adventure/Items/Food/Sushi.png', atlas: 'items' },
+  food_berry_pie:      { src: 'ninja-adventure/Items/Food/Sushi2.png', atlas: 'items', tint: '#e0394c' },
+  food_pumpkin_soup:   { src: 'ninja-adventure/Items/Food/Noodle.png', atlas: 'items', tint: '#ffad5d' },
+  food_sugar:          { src: 'ninja-adventure/Items/Food/Seed3.png', atlas: 'items', tint: '#f2eaf1' },
+  food_cheese:         { src: 'ninja-adventure/Items/Food/Nut.png', atlas: 'items', tint: '#ffe18d' },
+  food_honey:          { src: 'ninja-adventure/Items/Food/Honey.png', atlas: 'items' },
+  food_fortune_cookie: { src: 'ninja-adventure/Items/Food/FortuneCookie.png', atlas: 'items' },
+
+  // ---------------------------------------------------------------------------
+  // Potions. Four distinct pack flasks; the exotic brews recolour LifePot.
+  // ---------------------------------------------------------------------------
+  potion_healing_potion:      { src: 'ninja-adventure/Items/Potion/LifePot.png', atlas: 'items' },
+  potion_energy_potion:       { src: 'ninja-adventure/Items/Potion/MilkPot.png', atlas: 'items' },
+  potion_wisdom_draught:      { src: 'ninja-adventure/Items/Potion/WaterPot.png', atlas: 'items' },
+  potion_liquid_luck:         { src: 'ninja-adventure/Items/Potion/Medipack.png', atlas: 'items' },
+  potion_mandragora:          { src: 'ninja-adventure/Items/Potion/LifePot.png', atlas: 'items', tint: '#74a334' },
+  potion_thunderstrike:       { src: 'ninja-adventure/Items/Potion/LifePot.png', atlas: 'items', tint: '#ffe18d' },
+  potion_greedy_mixture:      { src: 'ninja-adventure/Items/Potion/MilkPot.png', atlas: 'items', tint: '#ffcb8d' },
+  potion_dragon_philtre:      { src: 'ninja-adventure/Items/Potion/LifePot.png', atlas: 'items', tint: '#e46d3a' },
+  potion_bloodfury_cocktail:  { src: 'ninja-adventure/Items/Potion/LifePot.png', atlas: 'items', tint: '#d14b34' },
+
+  // ---------------------------------------------------------------------------
+  // Scrolls — six elemental scroll sprites map almost 1:1.
+  // ---------------------------------------------------------------------------
+  scroll_sage_scroll:    { src: 'ninja-adventure/Items/Scroll/Scroll.png', atlas: 'items' },
+  scroll_builder_scroll: { src: 'ninja-adventure/Items/Scroll/ScrollRock.png', atlas: 'items' },
+  scroll_druid_scroll:   { src: 'ninja-adventure/Items/Scroll/ScrollPlant.png', atlas: 'items' },
+  scroll_wizard_scroll:  { src: 'ninja-adventure/Items/Scroll/ScrollThunder.png', atlas: 'items' },
+  scroll_miner_scroll:   { src: 'ninja-adventure/Items/Scroll/ScrollIce.png', atlas: 'items' },
+  scroll_demon_scroll:   { src: 'ninja-adventure/Items/Scroll/ScrollFire.png', atlas: 'items' },
+  scroll_star_scroll:    { src: 'ninja-adventure/Items/Scroll/Scroll.png', atlas: 'items', tint: '#d3a2c0' },
+
+  // ---------------------------------------------------------------------------
+  // Tools. Tool TIERS legitimately share one base silhouette with a declared
+  // tint — ten hand-drawn pickaxes is not a good use of anyone's afternoon, and
+  // the pack has exactly one.
+  // ---------------------------------------------------------------------------
+  tool_pickaxe_basic:       { src: 'ninja-adventure/Items/Tool/Pickaxe.png', atlas: 'items' },
+  tool_pickaxe_slimy:       { src: 'ninja-adventure/Items/Tool/Pickaxe.png', atlas: 'items', tint: '#74a334' },
+  tool_pickaxe_bone:        { src: 'ninja-adventure/Items/Tool/Pickaxe.png', atlas: 'items', tint: '#f2eaf1' },
+  tool_pickaxe_fiery:       { src: 'ninja-adventure/Items/Tool/Pickaxe.png', atlas: 'items', tint: '#e46d3a' },
+  tool_pickaxe_crystal:     { src: 'ninja-adventure/Items/Tool/Pickaxe.png', atlas: 'items', tint: '#71ddee' },
+  tool_pickaxe_demon:       { src: 'ninja-adventure/Items/Tool/Pickaxe.png', atlas: 'items', tint: '#d14b34' },
+  tool_pickaxe_nuclear:     { src: 'ninja-adventure/Items/Tool/Pickaxe.png', atlas: 'items', tint: '#adbc3a' },
+  tool_pickaxe_void:        { src: 'ninja-adventure/Items/Tool/Pickaxe.png', atlas: 'items', lut: 'void' },
+  tool_pickaxe_cosmic:      { src: 'ninja-adventure/Items/Tool/Pickaxe.png', atlas: 'items', tint: '#d3a2c0' },
+  tool_pickaxe_obliterator: { src: 'ninja-adventure/Items/Tool/Pickaxe.png', atlas: 'items', tint: '#141b1b' },
+
+  tool_axe_basic:   { src: 'ninja-adventure/Items/Tool/Axe.png', atlas: 'items' },
+  tool_axe_iron:    { src: 'ninja-adventure/Items/Tool/Axe.png', atlas: 'items', tint: '#8e7c73' },
+  tool_axe_steel:   { src: 'ninja-adventure/Items/Tool/Axe.png', atlas: 'items', tint: '#695953' },
+  tool_axe_mithril: { src: 'ninja-adventure/Items/Tool/Axe.png', atlas: 'items', tint: '#71ddee' },
+
+  tool_shovel_basic: { src: 'ninja-adventure/Items/Tool/Shovel.png', atlas: 'items' },
+  tool_shovel_iron:  { src: 'ninja-adventure/Items/Tool/Shovel.png', atlas: 'items', tint: '#8e7c73' },
+  tool_shovel_steel: { src: 'ninja-adventure/Items/Tool/Shovel.png', atlas: 'items', tint: '#695953' },
+
+  tool_fishing_rod_basic: { src: 'ninja-adventure/Items/Weapons/Fishing Rod/Sprite.png', atlas: 'items' },
+  tool_fishing_rod_steel: { src: 'ninja-adventure/Items/Weapons/Fishing Rod/Sprite.png', atlas: 'items', tint: '#abc2bc' },
+
+  // ---------------------------------------------------------------------------
+  // Weapons. The pack has 22 distinct blade/bow sprites, so the tiers alternate
+  // between real silhouettes and tints rather than tinting one shape nine times.
+  // ---------------------------------------------------------------------------
+  wpn_sword_basic:   { src: 'ninja-adventure/Items/Weapons/Sword/Sprite.png', atlas: 'items' },
+  wpn_sword_bone:    { src: 'ninja-adventure/Items/Weapons/Bone/Sprite.png', atlas: 'items' },
+  wpn_sword_golden:  { src: 'ninja-adventure/Items/Weapons/Katana/Sprite.png', atlas: 'items', tint: '#ffe18d' },
+  wpn_sword_druid:   { src: 'ninja-adventure/Items/Weapons/Sword2/Sprite.png', atlas: 'items', tint: '#74a334' },
+  wpn_sword_crystal: { src: 'ninja-adventure/Items/Weapons/Rapier/Sprite.png', atlas: 'items', tint: '#71ddee' },
+  wpn_sword_demon:   { src: 'ninja-adventure/Items/Weapons/BigSword/Sprite.png', atlas: 'items', tint: '#d14b34' },
+  wpn_sword_nuclear: { src: 'ninja-adventure/Items/Weapons/BigSword/Sprite.png', atlas: 'items', tint: '#adbc3a' },
+  wpn_sword_void:    { src: 'ninja-adventure/Items/Weapons/Katana/Sprite.png', atlas: 'items', lut: 'void' },
+  wpn_sword_cosmic:  { src: 'ninja-adventure/Items/Weapons/Rapier/Sprite.png', atlas: 'items', tint: '#d3a2c0' },
+
+  wpn_bow_basic:   { src: 'ninja-adventure/Items/Weapons/Bow/Sprite.png', atlas: 'items' },
+  wpn_bow_bone:    { src: 'ninja-adventure/Items/Weapons/Bow2/Sprite.png', atlas: 'items' },
+  wpn_bow_skull:   { src: 'ninja-adventure/Items/Weapons/Bow/Sprite.png', atlas: 'items', tint: '#f2eaf1' },
+  wpn_bow_crystal: { src: 'ninja-adventure/Items/Weapons/Bow2/Sprite.png', atlas: 'items', tint: '#71ddee' },
+  wpn_bow_demon:   { src: 'ninja-adventure/Items/Weapons/Bow/Sprite.png', atlas: 'items', tint: '#d14b34' },
+  wpn_bow_nuclear: { src: 'ninja-adventure/Items/Weapons/Bow2/Sprite.png', atlas: 'items', tint: '#adbc3a' },
+  wpn_bow_void:    { src: 'ninja-adventure/Items/Weapons/Bow/Sprite.png', atlas: 'items', lut: 'void' },
+  wpn_bow_cosmic:  { src: 'ninja-adventure/Items/Weapons/Bow2/Sprite.png', atlas: 'items', tint: '#d3a2c0' },
+
+  wpn_rod_death:   { src: 'ninja-adventure/Items/Weapons/MagicWand/Sprite.png', atlas: 'items' },
+  wpn_rod_thunder: { src: 'ninja-adventure/Items/Weapons/MagicWand/Sprite.png', atlas: 'items', tint: '#ffe18d' },
+  wpn_rod_fire:    { src: 'ninja-adventure/Items/Weapons/MagicWand/Sprite.png', atlas: 'items', tint: '#e46d3a' },
+  wpn_rod_necro:   { src: 'ninja-adventure/Items/Weapons/MagicWand/Sprite.png', atlas: 'items', tint: '#543c52' },
+  wpn_rod_ice:     { src: 'ninja-adventure/Items/Weapons/MagicWand/Sprite.png', atlas: 'items', tint: '#71ddee' },
+
+  // ---------------------------------------------------------------------------
+  // Key items
+  // ---------------------------------------------------------------------------
+  item_gold_key:        { src: 'ninja-adventure/Items/Treasure/GoldKey.png', atlas: 'items' },
+  item_silver_key:      { src: 'ninja-adventure/Items/Treasure/SilverKey.png', atlas: 'items' },
+  item_ancient_seal:    { src: 'ninja-adventure/Items/Other/Stamp.png', atlas: 'items' },
+  item_frozen_seal:     { src: 'ninja-adventure/Items/Other/Stamp.png', atlas: 'items', tint: '#71ddee' },
+  item_fire_seal:       { src: 'ninja-adventure/Items/Other/Stamp.png', atlas: 'items', tint: '#e46d3a' },
+  item_skull_seal:      { src: 'ninja-adventure/Items/Other/Stamp.png', atlas: 'items', tint: '#f2eaf1' },
+  item_galaxy_seal:     { src: 'ninja-adventure/Items/Other/Stamp.png', atlas: 'items', tint: '#8f3e56' },
+  item_museum_seal:     { src: 'ninja-adventure/Items/Other/Stamp.png', atlas: 'items', tint: '#ffe18d' },
+  item_heart_container: { src: 'ninja-adventure/Items/Potion/Heart.png', atlas: 'items' },
+  item_legendary_gem:   { src: 'ninja-adventure/Items/Resource/GemRed.png', atlas: 'items', tint: '#ffe18d' },
+  item_golden_egg:      { src: 'ninja-adventure/Items/Food/SeedLarge.png', atlas: 'items', tint: '#ffe18d' },
+  item_holy_relic:      { src: 'ninja-adventure/Items/Treasure/GoldCup.png', atlas: 'items' },
+
+  // ---------------------------------------------------------------------------
+  // Archaeology finds (museum donations)
+  // ---------------------------------------------------------------------------
+  item_fossil:        { src: 'ninja-adventure/Items/Weapons/Bone/Sprite.png', atlas: 'items', tint: '#816855' },
+  item_sphinx:        { src: 'ninja-adventure/Items/Treasure/GoldCup.png', atlas: 'items', tint: '#f1c471' },
+  item_frozen_relic:  { src: 'ninja-adventure/Items/Treasure/SilverCup.png', atlas: 'items', tint: '#8feff1' },
+  item_dino_egg:      { src: 'ninja-adventure/Items/Food/SeedLarge.png', atlas: 'items', tint: '#8d977f' },
+  item_kapala:        { src: 'ninja-adventure/Items/Treasure/GoldCup.png', atlas: 'items', tint: '#695953' },
+  item_anchor:        { src: 'ninja-adventure/Items/Weapons/AxeTool/Sprite.png', atlas: 'items', tint: '#abc2bc' },
+  item_skeleton_fish: { src: 'ninja-adventure/Items/Food/Fish.png', atlas: 'items', tint: '#f2eaf1' },
+  item_sunken_ankh:   { src: 'ninja-adventure/Items/Treasure/GoldKey.png', atlas: 'items', tint: '#548789' },
+  item_lava_eel:      { src: 'ninja-adventure/Items/Food/Fish.png', atlas: 'items', tint: '#e46d3a' },
+  item_krakens_eye:   { src: 'ninja-adventure/Items/Resource/GemPurple.png', atlas: 'items', tint: '#2d697b' },
+
+  // ---------------------------------------------------------------------------
+  // Sigils (summon an optional boss)
+  // ---------------------------------------------------------------------------
+  item_slime_sigil: { src: 'ninja-adventure/Items/Other/Letter.png', atlas: 'items', tint: '#74a334' },
+  item_skull_sigil: { src: 'ninja-adventure/Items/Other/Letter.png', atlas: 'items', tint: '#f2eaf1' },
+
+  // ---------------------------------------------------------------------------
+  // Accessories. Gear whose only 16px-class art is a 24x24 UI icon lives in the
+  // `icons` atlas instead — `SPRITE_FRAMES` records the atlas per frame, so a
+  // sprite is free to live wherever its pixels actually are.
+  // ---------------------------------------------------------------------------
+  item_backpack_leather: { src: 'ninja-adventure/Items/Object/Bag.png', atlas: 'items' },
+  item_backpack_cloth:   { src: 'ninja-adventure/Items/Object/Bag.png', atlas: 'items', tint: '#b8dce5' },
+  item_backpack_steel:   { src: 'ninja-adventure/Items/Object/Bag.png', atlas: 'items', tint: '#abc2bc' },
+  item_backpack_royal:   { src: 'ninja-adventure/Items/Object/Bag.png', atlas: 'items', tint: '#8f3e56' },
+  item_backpack_robotic: { src: 'ninja-adventure/Items/Object/Bag.png', atlas: 'items', tint: '#548789' },
+
+  item_wallet_leather: { src: 'ninja-adventure/Items/Object/MoneyBag.png', atlas: 'items' },
+  item_wallet_royal:   { src: 'ninja-adventure/Items/Object/MoneyBag.png', atlas: 'items', tint: '#8f3e56' },
+  item_wallet_void:    { src: 'ninja-adventure/Items/Object/MoneyBag.png', atlas: 'items', lut: 'void' },
+
+  item_gloves_leather: { src: 'ninja-adventure/Ui/Skill Icon/Items & Weapon/Guard.png', atlas: 'icons' },
+  item_gloves_steel:   { src: 'ninja-adventure/Ui/Skill Icon/Items & Weapon/Guard.png', atlas: 'icons', tint: '#abc2bc' },
+  item_gloves_void:    { src: 'ninja-adventure/Ui/Skill Icon/Items & Weapon/Guard.png', atlas: 'icons', lut: 'void' },
+
+  item_boots_leather: { src: 'ninja-adventure/Ui/Skill Icon/Items & Weapon/Boot.png', atlas: 'icons' },
+  item_boots_steel:   { src: 'ninja-adventure/Ui/Skill Icon/Items & Weapon/Boot.png', atlas: 'icons', tint: '#abc2bc' },
+  item_boots_void:    { src: 'ninja-adventure/Ui/Skill Icon/Items & Weapon/Boot.png', atlas: 'icons', lut: 'void' },
+
+  item_amulet_copper: { src: 'ninja-adventure/Ui/Skill Icon/Items & Weapon/Amulet.png', atlas: 'icons' },
+  item_amulet_gold:   { src: 'ninja-adventure/Ui/Skill Icon/Items & Weapon/Amulet.png', atlas: 'icons', tint: '#ffe18d' },
+  item_amulet_cosmic: { src: 'ninja-adventure/Ui/Skill Icon/Items & Weapon/Amulet.png', atlas: 'icons', tint: '#d3a2c0' },
+
+  // Deliberately NOT the Ui/Skill Icon/Spell/Book*.png files: all 64 of those are
+  // reserved 1:1 for the 64 skill nodes (see icons.map.json5).
+  item_book_nature: { src: 'ninja-adventure/Items/Weapons/Book/Sprite.png', atlas: 'items' },
+  item_book_greed:  { src: 'ninja-adventure/Items/Weapons/Book/Sprite.png', atlas: 'items', tint: '#ffe18d' },
+  item_book_war:    { src: 'ninja-adventure/Items/Weapons/Book/Sprite.png', atlas: 'items', tint: '#d14b34' },
+
+  item_nerdy_glasses:   { src: 'ninja-adventure/Ui/Skill Icon/Items & Weapon/Helmet.png', atlas: 'icons' },
+  item_vampyr_wings:    { src: 'ninja-adventure/Items/Resource/feather.png', atlas: 'items', tint: '#543c52' },
+  item_aegis_shield:    { src: 'ninja-adventure/Ui/Skill Icon/Items & Weapon/Armor.png', atlas: 'icons' },
+  item_phoenix_feather: { src: 'ninja-adventure/Items/Resource/feather.png', atlas: 'items', tint: '#e46d3a' },
+
+  item_seal_ancient: { src: 'ninja-adventure/Items/Other/Letter2.png', atlas: 'items' },
+  item_seal_frozen:  { src: 'ninja-adventure/Items/Other/Letter2.png', atlas: 'items', tint: '#71ddee' },
+  item_seal_fire:    { src: 'ninja-adventure/Items/Other/Letter2.png', atlas: 'items', tint: '#e46d3a' },
+  item_seal_skull:   { src: 'ninja-adventure/Items/Other/Letter2.png', atlas: 'items', tint: '#f2eaf1' },
+  item_seal_galaxy:  { src: 'ninja-adventure/Items/Other/Letter2.png', atlas: 'items', tint: '#8f3e56' },
+  item_seal_museum:  { src: 'ninja-adventure/Items/Other/Letter2.png', atlas: 'items', tint: '#ffe18d' },
+}

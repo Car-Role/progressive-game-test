@@ -1,0 +1,108 @@
+// 24x24 icons: the 64 skill-tree nodes, 12 feat badges, 6 weather glyphs.
+//
+// `Ui/Skill Icon/Spell/` contains EXACTLY 64 files at 24x24, and the skill tree
+// has EXACTLY 64 nodes. That is a bijection, and treating it as one means every
+// skill has real hand-drawn art with zero placeholders — so the mapping below is
+// exhaustive on both sides, and `build.mjs` fails if any Spell file is used twice
+// or left unused.
+//
+// The pack's `*Disabled.png` variants are desaturated siblings, not duplicates;
+// they read as distinct icons at 24px, which is what makes the bijection possible
+// at all. Pairing is semantic where the pack offers an obvious match (smelting ->
+// BookFire, masonry -> BookRock, optics -> Vision) and the remainder is assigned
+// by category so related skills sit in the same visual family.
+{
+  // --- industry -------------------------------------------------------------
+  icon_industry:       { src: 'ninja-adventure/Ui/Skill Icon/Spell/Upgrade.png', atlas: 'icons' },
+  icon_sewing:         { src: 'ninja-adventure/Ui/Skill Icon/Spell/Permutation.png', atlas: 'icons' },
+  icon_textiles:       { src: 'ninja-adventure/Ui/Skill Icon/Spell/PermutationDisabled.png', atlas: 'icons' },
+  icon_jewelry:        { src: 'ninja-adventure/Ui/Skill Icon/Spell/LuckUpgrade.png', atlas: 'icons' },
+  icon_carpentry:      { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookPlant.png', atlas: 'icons' },
+  icon_smelting:       { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookFire.png', atlas: 'icons' },
+  icon_craftsmanship:  { src: 'ninja-adventure/Ui/Skill Icon/Spell/UpgradeDisabled.png', atlas: 'icons' },
+  icon_physics:        { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookWind.png', atlas: 'icons' },
+  icon_masonry:        { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookRock.png', atlas: 'icons' },
+  icon_machinery:      { src: 'ninja-adventure/Ui/Skill Icon/Spell/MagicWeapon.png', atlas: 'icons' },
+  icon_automation:     { src: 'ninja-adventure/Ui/Skill Icon/Spell/MagicWeaponDisabled.png', atlas: 'icons' },
+  icon_engineering:    { src: 'ninja-adventure/Ui/Skill Icon/Spell/AttackUpgrade.png', atlas: 'icons' },
+  icon_ballistics:     { src: 'ninja-adventure/Ui/Skill Icon/Spell/Cut.png', atlas: 'icons' },
+  icon_drilling:       { src: 'ninja-adventure/Ui/Skill Icon/Spell/RockSpike.png', atlas: 'icons' },
+  icon_manufacturing:  { src: 'ninja-adventure/Ui/Skill Icon/Spell/AttackUpgradeDisabled.png', atlas: 'icons' },
+  icon_lasers:         { src: 'ninja-adventure/Ui/Skill Icon/Spell/OrbLight.png', atlas: 'icons' },
+
+  // --- economy --------------------------------------------------------------
+  icon_economy:      { src: 'ninja-adventure/Ui/Skill Icon/Spell/LuckUpgradeDisabled.png', atlas: 'icons' },
+  icon_coinage:      { src: 'ninja-adventure/Ui/Skill Icon/Spell/Alchemy.png', atlas: 'icons' },
+  icon_trade:        { src: 'ninja-adventure/Ui/Skill Icon/Spell/AlchemyDisabled.png', atlas: 'icons' },
+  icon_commerce:     { src: 'ninja-adventure/Ui/Skill Icon/Spell/DefenseUpgrade.png', atlas: 'icons' },
+  icon_storage:      { src: 'ninja-adventure/Ui/Skill Icon/Spell/DefenseUpgradeDisabled.png', atlas: 'icons' },
+  icon_banking:      { src: 'ninja-adventure/Ui/Skill Icon/Spell/OrbDisabled.png', atlas: 'icons' },
+  icon_artistry:     { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookLight.png', atlas: 'icons' },
+  icon_supply:       { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookLightDisabled.png', atlas: 'icons' },
+  icon_optics:       { src: 'ninja-adventure/Ui/Skill Icon/Spell/Vision.png', atlas: 'icons' },
+  icon_treasury:     { src: 'ninja-adventure/Ui/Skill Icon/Spell/VisionDisabled.png', atlas: 'icons' },
+  icon_bargain:      { src: 'ninja-adventure/Ui/Skill Icon/Spell/Downgrade.png', atlas: 'icons' },
+  icon_gambling:     { src: 'ninja-adventure/Ui/Skill Icon/Spell/DowngradeDisabled.png', atlas: 'icons' },
+  icon_architecture: { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookRockDisabled.png', atlas: 'icons' },
+  icon_logistics:    { src: 'ninja-adventure/Ui/Skill Icon/Spell/Mist.png', atlas: 'icons' },
+  icon_colonization: { src: 'ninja-adventure/Ui/Skill Icon/Spell/MistDisabled.png', atlas: 'icons' },
+  icon_capitalism:   { src: 'ninja-adventure/Ui/Skill Icon/Spell/OrbDarkness.png', atlas: 'icons' },
+
+  // --- foraging -------------------------------------------------------------
+  icon_foraging:     { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookPlantDisabled.png', atlas: 'icons' },
+  icon_gathering:    { src: 'ninja-adventure/Ui/Skill Icon/Spell/OrbPlant.png', atlas: 'icons' },
+  icon_farming:      { src: 'ninja-adventure/Ui/Skill Icon/Spell/Heal.png', atlas: 'icons' },
+  icon_agriculture:  { src: 'ninja-adventure/Ui/Skill Icon/Spell/HealDisabled.png', atlas: 'icons' },
+  icon_woodcutting:  { src: 'ninja-adventure/Ui/Skill Icon/Spell/CutDisabled.png', atlas: 'icons' },
+  icon_fishing:      { src: 'ninja-adventure/Ui/Skill Icon/Spell/OrbWater.png', atlas: 'icons' },
+  icon_cooking:      { src: 'ninja-adventure/Ui/Skill Icon/Spell/Fireball.png', atlas: 'icons' },
+  icon_voracity:     { src: 'ninja-adventure/Ui/Skill Icon/Spell/FireballDisabled.png', atlas: 'icons' },
+  icon_mining:       { src: 'ninja-adventure/Ui/Skill Icon/Spell/RockSpikeDisabled.png', atlas: 'icons' },
+  icon_hunting:      { src: 'ninja-adventure/Ui/Skill Icon/Spell/Counter.png', atlas: 'icons' },
+  icon_looting:      { src: 'ninja-adventure/Ui/Skill Icon/Spell/CounterDisabled.png', atlas: 'icons' },
+  icon_gluttony:     { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookFireDisabled.png', atlas: 'icons' },
+  icon_prospecting:  { src: 'ninja-adventure/Ui/Skill Icon/Spell/Camouflage.png', atlas: 'icons' },
+  icon_geology:      { src: 'ninja-adventure/Ui/Skill Icon/Spell/CamouflageDisabled.png', atlas: 'icons' },
+  icon_deposit:      { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookWindDisabled.png', atlas: 'icons' },
+  icon_calciverous:  { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookDeath.png', atlas: 'icons' },
+
+  // --- magic ----------------------------------------------------------------
+  icon_magic:           { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookDarkness.png', atlas: 'icons' },
+  icon_alchemy:         { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookDarknessDisabled.png', atlas: 'icons' },
+  icon_inscription:     { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookThunder.png', atlas: 'icons' },
+  icon_novice_potions:  { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookIce.png', atlas: 'icons' },
+  icon_expert_potions:  { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookIceDisabled.png', atlas: 'icons' },
+  icon_novice_scrolls:  { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookThunderDisabled.png', atlas: 'icons' },
+  icon_expert_scrolls:  { src: 'ninja-adventure/Ui/Skill Icon/Spell/BookDeathDisabled.png', atlas: 'icons' },
+  icon_thaumaturgy:     { src: 'ninja-adventure/Ui/Skill Icon/Spell/OrbFire.png', atlas: 'icons' },
+  icon_summoning:       { src: 'ninja-adventure/Ui/Skill Icon/Spell/Necromancy.png', atlas: 'icons' },
+  icon_reagency:        { src: 'ninja-adventure/Ui/Skill Icon/Spell/NecromancyDisabled.png', atlas: 'icons' },
+  icon_faith:           { src: 'ninja-adventure/Ui/Skill Icon/Spell/Death.png', atlas: 'icons' },
+  icon_pet:             { src: 'ninja-adventure/Ui/Skill Icon/Spell/DeathDisabled.png', atlas: 'icons' },
+  icon_combat:          { src: 'ninja-adventure/Ui/Skill Icon/Spell/Explosion.png', atlas: 'icons' },
+  icon_evasion:         { src: 'ninja-adventure/Ui/Skill Icon/Spell/ExplosionDisabled.png', atlas: 'icons' },
+  icon_prowess:         { src: 'ninja-adventure/Ui/Skill Icon/Spell/WaterCanon.png', atlas: 'icons' },
+  icon_nuclear:         { src: 'ninja-adventure/Ui/Skill Icon/Spell/WaterCanonDisabled.png', atlas: 'icons' },
+
+  // --- feat badges (FeatDef.icon) ------------------------------------------
+  icon_feat_first_blood:      { src: 'ninja-adventure/Ui/Skill Icon/Job & Action/Punch.png', atlas: 'icons' },
+  icon_feat_landowner:        { src: 'ninja-adventure/Ui/Skill Icon/Job & Action/Harvest.png', atlas: 'icons' },
+  icon_feat_continental:      { src: 'ninja-adventure/Ui/Skill Icon/Job & Action/Plant.png', atlas: 'icons' },
+  icon_feat_bank_empire:      { src: 'ninja-adventure/Ui/Skill Icon/Items & Weapon/Money.png', atlas: 'icons' },
+  icon_feat_nuclear_master:   { src: 'ninja-adventure/Ui/Skill Icon/Job & Action/Repair.png', atlas: 'icons' },
+  icon_feat_void_master:      { src: 'ninja-adventure/Ui/Skill Icon/Job & Action/PunchDisabled.png', atlas: 'icons' },
+  icon_feat_museum_complete:  { src: 'ninja-adventure/Ui/Skill Icon/Items & Weapon/Scroll.png', atlas: 'icons' },
+  icon_feat_puzzle_solver:    { src: 'ninja-adventure/Ui/Skill Icon/Job & Action/Interact.png', atlas: 'icons' },
+  icon_feat_dungeon_delver:   { src: 'ninja-adventure/Ui/Skill Icon/Job & Action/Mine.png', atlas: 'icons' },
+  icon_feat_master_craftsman: { src: 'ninja-adventure/Ui/Skill Icon/Job & Action/Cook.png', atlas: 'icons' },
+  icon_feat_full_tree:        { src: 'ninja-adventure/Ui/Skill Icon/Meteo/Sun.png', atlas: 'icons' },
+  icon_feat_prestige:         { src: 'ninja-adventure/Ui/Skill Icon/Meteo/Moon.png', atlas: 'icons' },
+
+  // --- weather glyphs (WeatherId) ------------------------------------------
+  icon_weather_clear:     { src: 'ninja-adventure/Ui/Skill Icon/Meteo/SunDisabled.png', atlas: 'icons' },
+  icon_weather_rain:      { src: 'ninja-adventure/Ui/Skill Icon/Meteo/Rain.png', atlas: 'icons' },
+  icon_weather_storm:     { src: 'ninja-adventure/Ui/Skill Icon/Meteo/RainDisabled.png', atlas: 'icons' },
+  icon_weather_snow:      { src: 'ninja-adventure/Ui/Skill Icon/Meteo/Snow.png', atlas: 'icons' },
+  icon_weather_ashfall:   { src: 'ninja-adventure/Ui/Skill Icon/Meteo/SnowDisabled.png', atlas: 'icons' },
+  icon_weather_voidstorm: { src: 'ninja-adventure/Ui/Skill Icon/Meteo/MoonDisabled.png', atlas: 'icons' },
+}
