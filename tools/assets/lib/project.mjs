@@ -47,7 +47,14 @@ export const SPRITE_DOMAINS = [
 ];
 
 /** Audio lives in AUDIO, not SPRITE_FRAMES, so it gets its own two domains. */
-export const AUDIO_DOMAINS = ['sfx', 'mus'];
+/**
+ * `amb` is kept distinct from `sfx` even though both are one-shot files on disk,
+ * because the runtime treats them differently: ambience is looped and
+ * crossfaded on biome or weather change, while sfx are fire-and-forget. Encoding
+ * that in the name means the audio layer can route by prefix instead of
+ * maintaining a second list that would drift out of step with this one.
+ */
+export const AUDIO_DOMAINS = ['sfx', 'music', 'amb'];
 
 export const NAME_RE = /^[a-z][a-z0-9]*(_[a-z0-9]+)*$/;
 

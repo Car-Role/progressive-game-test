@@ -320,6 +320,12 @@ function main() {
       continue;
     }
     if (spec.autotile) continue; // consumed by the tileset baker, not an atlas frame
+    // Audio is a sibling output stream, not a sprite: it is emitted by
+    // buildAudio() into public/assets/audio and surfaces as AUDIO, not
+    // SPRITE_FRAMES. Skipping here rather than filtering upstream keeps a single
+    // ordered pass over the maps, so an entry can never be silently dropped by
+    // belonging to neither list.
+    if (spec.kind === 'sfx' || spec.kind === 'music') continue;
     if (!spec.src) throw new Error(`${name}: entry has neither "src", "proc" nor "autotile"`);
 
     const atlas = spec.atlas;

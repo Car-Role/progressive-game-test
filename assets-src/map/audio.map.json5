@@ -1,0 +1,141 @@
+// Audio mapping: 12 music tracks + ~46 SFX.
+//
+// Two culling decisions drive this file.
+//
+// Music: the pack ships 41 OGG tracks totalling ~60 MB, which is most of its
+// bulk. Twelve are kept (~18 MB) and they are loaded PER SCENE, never at boot —
+// the boot preload has a hard 3 MB budget that build.mjs asserts, and eighteen
+// megabytes of music in it would destroy time-to-interactive on a static host.
+//
+// SFX: 147 WAVs at ~37 MB uncompressed, transcoded to mono 22.05 kHz Vorbis
+// (~800 KB total). Mono at 22 kHz is the right resolution for 16x16 pixel-art
+// one-shots; stereo detail is inaudible on a sound that lasts 120 ms.
+//
+// Every output name is slugified to /^[a-z0-9_]+\.ogg$/. That is not cosmetic:
+// the source tree contains `34  - Fight.ogg` with a DOUBLE SPACE and
+// `6 - Story (Short).ogg` with parentheses, and those break only once deployed
+// behind a real HTTP server — never on localhost. Slugging at build time makes
+// the whole class of bug unreachable.
+//
+// Several events declare `variants`, which the audio layer round-robins with a
+// small random detune. Mining with one sample sounds like a machine gun; mining
+// with three and +/-6% pitch sounds like mining. It is the cheapest perceived
+// quality in the project.
+{
+  // ===========================================================================
+  // MUSIC — lazy-loaded per scene, excluded from the boot budget
+  // ===========================================================================
+
+  music_title:       { src: 'ninja-adventure/Audio/Musics/38 - Intro.ogg', kind: 'music' },
+  music_grass_day:   { src: 'ninja-adventure/Audio/Musics/35 - Adventure.ogg', kind: 'music' },
+  music_grass_night: { src: 'ninja-adventure/Audio/Musics/27 - Chill.ogg', kind: 'music' },
+  music_desert:      { src: 'ninja-adventure/Audio/Musics/31 - Sunny.ogg', kind: 'music' },
+  music_winter:      { src: 'ninja-adventure/Audio/Musics/9 - Quiet.ogg', kind: 'music' },
+  music_graveyard:   { src: 'ninja-adventure/Audio/Musics/40 - Crypt.ogg', kind: 'music' },
+  music_fire:        { src: 'ninja-adventure/Audio/Musics/10 - Dark Castle.ogg', kind: 'music' },
+  music_void:        { src: 'ninja-adventure/Audio/Musics/14 - Curse.ogg', kind: 'music' },
+  music_dungeon:     { src: 'ninja-adventure/Audio/Musics/21 - Dungeon.ogg', kind: 'music' },
+  music_cave:        { src: 'ninja-adventure/Audio/Musics/2 - The Cave.ogg', kind: 'music' },
+  music_boss:        { src: 'ninja-adventure/Audio/Musics/17 - Fight.ogg', kind: 'music' },
+  // The double space in the source filename is deliberate upstream, not a typo
+  // here. This is exactly the name that would 404 on a deployed host unslugged.
+  music_boss_final:  { src: 'ninja-adventure/Audio/Musics/34  - Fight.ogg', kind: 'music' },
+
+  // ===========================================================================
+  // SFX — gathering
+  // ===========================================================================
+
+  sfx_mine_hit:    { src: 'ninja-adventure/Audio/Sounds/Hit & Impact/Impact2.wav', kind: 'sfx',
+                     variants: ['ninja-adventure/Audio/Sounds/Hit & Impact/Impact3.wav',
+                                'ninja-adventure/Audio/Sounds/Hit & Impact/Impact4.wav'] },
+  sfx_mine_break:  { src: 'ninja-adventure/Audio/Sounds/Hit & Impact/Impact5.wav', kind: 'sfx' },
+  sfx_chop:        { src: 'ninja-adventure/Audio/Sounds/Hit & Impact/Hit3.wav', kind: 'sfx',
+                     variants: ['ninja-adventure/Audio/Sounds/Hit & Impact/Hit5.wav',
+                                'ninja-adventure/Audio/Sounds/Hit & Impact/Hit6.wav'] },
+  sfx_chop_fell:   { src: 'ninja-adventure/Audio/Sounds/Hit & Impact/Impact.wav', kind: 'sfx' },
+  sfx_dig:         { src: 'ninja-adventure/Audio/Sounds/Elemental/Grass2.wav', kind: 'sfx' },
+  sfx_fish_cast:   { src: 'ninja-adventure/Audio/Sounds/Elemental/WaterDrop.wav', kind: 'sfx' },
+  sfx_fish_catch:  { src: 'ninja-adventure/Audio/Sounds/Elemental/Water3.wav', kind: 'sfx' },
+  sfx_harvest:     { src: 'ninja-adventure/Audio/Sounds/Elemental/Grass.wav', kind: 'sfx' },
+
+  // ===========================================================================
+  // SFX — items, economy, crafting
+  // ===========================================================================
+
+  sfx_pickup:    { src: 'ninja-adventure/Audio/Sounds/Bonus/Bonus.wav', kind: 'sfx' },
+  sfx_coin:      { src: 'ninja-adventure/Audio/Sounds/Bonus/Coin.wav', kind: 'sfx',
+                   variants: ['ninja-adventure/Audio/Sounds/Bonus/Coin2.wav'] },
+  sfx_purchase:  { src: 'ninja-adventure/Audio/Sounds/Bonus/Gold1.wav', kind: 'sfx' },
+  sfx_sell:      { src: 'ninja-adventure/Audio/Sounds/Bonus/Gold2.wav', kind: 'sfx' },
+  sfx_craft:     { src: 'ninja-adventure/Audio/Sounds/Bonus/Bonus2.wav', kind: 'sfx' },
+  sfx_smelt:     { src: 'ninja-adventure/Audio/Sounds/Elemental/Fire2.wav', kind: 'sfx' },
+  sfx_build:     { src: 'ninja-adventure/Audio/Sounds/Hit & Impact/Hit8.wav', kind: 'sfx' },
+  sfx_demolish:  { src: 'ninja-adventure/Audio/Sounds/Hit & Impact/Impact3.wav', kind: 'sfx' },
+  sfx_powerup:   { src: 'ninja-adventure/Audio/Sounds/Bonus/PowerUp1.wav', kind: 'sfx' },
+
+  // ===========================================================================
+  // SFX — combat
+  // ===========================================================================
+
+  sfx_sword:       { src: 'ninja-adventure/Audio/Sounds/Whoosh & Slash/Slash.wav', kind: 'sfx',
+                     variants: ['ninja-adventure/Audio/Sounds/Whoosh & Slash/Slash2.wav',
+                                'ninja-adventure/Audio/Sounds/Whoosh & Slash/Slash3.wav'] },
+  sfx_sword_heavy: { src: 'ninja-adventure/Audio/Sounds/Whoosh & Slash/Sword2.wav', kind: 'sfx' },
+  sfx_bow:         { src: 'ninja-adventure/Audio/Sounds/Whoosh & Slash/Launch.wav', kind: 'sfx' },
+  sfx_whoosh:      { src: 'ninja-adventure/Audio/Sounds/Whoosh & Slash/Whoosh.wav', kind: 'sfx' },
+  sfx_hurt:        { src: 'ninja-adventure/Audio/Sounds/Voice/Voice3.wav', kind: 'sfx' },
+  sfx_die:         { src: 'ninja-adventure/Audio/Sounds/Voice/Voice7.wav', kind: 'sfx' },
+  sfx_enemy_hurt:  { src: 'ninja-adventure/Audio/Sounds/Voice/Voice5.wav', kind: 'sfx' },
+  sfx_enemy_die:   { src: 'ninja-adventure/Audio/Sounds/Hit & Impact/Impact4.wav', kind: 'sfx' },
+  sfx_explosion:   { src: 'ninja-adventure/Audio/Sounds/Elemental/Explosion.wav', kind: 'sfx',
+                     variants: ['ninja-adventure/Audio/Sounds/Elemental/Explosion3.wav'] },
+  sfx_fireball:    { src: 'ninja-adventure/Audio/Sounds/Elemental/Fireball.wav', kind: 'sfx' },
+  sfx_bounce:      { src: 'ninja-adventure/Audio/Sounds/Jump & Bounce/Bounce.wav', kind: 'sfx' },
+  sfx_dash:        { src: 'ninja-adventure/Audio/Sounds/Jump & Bounce/Jump.wav', kind: 'sfx' },
+
+  // ===========================================================================
+  // SFX — magic and consumables
+  // ===========================================================================
+
+  sfx_heal:     { src: 'ninja-adventure/Audio/Sounds/Magic & Skill/Heal.wav', kind: 'sfx' },
+  sfx_buff:     { src: 'ninja-adventure/Audio/Sounds/Magic & Skill/Magic2.wav', kind: 'sfx' },
+  sfx_scroll:   { src: 'ninja-adventure/Audio/Sounds/Magic & Skill/Magic4.wav', kind: 'sfx' },
+  sfx_spirit:   { src: 'ninja-adventure/Audio/Sounds/Magic & Skill/Spirit.wav', kind: 'sfx' },
+  sfx_portal:   { src: 'ninja-adventure/Audio/Sounds/Magic & Skill/Strange.wav', kind: 'sfx' },
+  sfx_bubble:   { src: 'ninja-adventure/Audio/Sounds/Elemental/Bubble.wav', kind: 'sfx' },
+
+  // ===========================================================================
+  // SFX — UI
+  // ===========================================================================
+
+  sfx_ui_move:   { src: 'ninja-adventure/Audio/Sounds/Menu/Move1.wav', kind: 'sfx',
+                   variants: ['ninja-adventure/Audio/Sounds/Menu/Move2.wav'] },
+  sfx_ui_click:  { src: 'ninja-adventure/Audio/Sounds/Menu/Accept.wav', kind: 'sfx' },
+  sfx_ui_cancel: { src: 'ninja-adventure/Audio/Sounds/Menu/Cancel.wav', kind: 'sfx' },
+  sfx_ui_error:  { src: 'ninja-adventure/Audio/Sounds/Menu/Menu5.wav', kind: 'sfx' },
+  sfx_ui_open:   { src: 'ninja-adventure/Audio/Sounds/Menu/Menu10.wav', kind: 'sfx' },
+  sfx_ui_close:  { src: 'ninja-adventure/Audio/Sounds/Menu/Menu11.wav', kind: 'sfx' },
+
+  // ===========================================================================
+  // SFX — jingles and alerts
+  // ===========================================================================
+
+  sfx_levelup:       { src: 'ninja-adventure/Audio/Jingles/LevelUp1.wav', kind: 'sfx' },
+  sfx_skill_unlock:  { src: 'ninja-adventure/Audio/Jingles/Success1.wav', kind: 'sfx' },
+  sfx_puzzle_solve:  { src: 'ninja-adventure/Audio/Jingles/Secret1.wav', kind: 'sfx' },
+  sfx_quest_done:    { src: 'ninja-adventure/Audio/Jingles/Success2.wav', kind: 'sfx' },
+  sfx_museum_donate: { src: 'ninja-adventure/Audio/Jingles/Success3.wav', kind: 'sfx' },
+  sfx_gameover:      { src: 'ninja-adventure/Audio/Jingles/GameOver.wav', kind: 'sfx' },
+  sfx_alert:         { src: 'ninja-adventure/Audio/Sounds/Alert/Alert.wav', kind: 'sfx' },
+  sfx_boss_alert:    { src: 'ninja-adventure/Audio/Sounds/Alert/Alert4.wav', kind: 'sfx' },
+
+  // ===========================================================================
+  // Ambience — looped, driven by biome and weather
+  // ===========================================================================
+
+  amb_rain:  { src: 'ninja-adventure/Audio/Sounds/Ambient/Rain2.wav', kind: 'sfx' },
+  amb_storm: { src: 'ninja-adventure/Audio/Sounds/Ambient/Storm.wav', kind: 'sfx' },
+  amb_wind:  { src: 'ninja-adventure/Audio/Sounds/Ambient/Wind.wav', kind: 'sfx' },
+  amb_river: { src: 'ninja-adventure/Audio/Sounds/Ambient/River.wav', kind: 'sfx' },
+  amb_wave:  { src: 'ninja-adventure/Audio/Sounds/Ambient/WaveFar.wav', kind: 'sfx' },
+}
