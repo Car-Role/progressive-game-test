@@ -1,0 +1,110 @@
+// Terrain autotile source + the 24 harvestable resource nodes.
+//
+// `tile_` is the domain for things that occupy the tile grid: terrain and the
+// props standing on it. Node sprites vary from 10x8 (a flower tuft) to 32x32 (a
+// tree), so they pack into the shelf-packed `fx` atlas rather than a uniform grid
+// that would waste 90% of its area on the trees' bounding boxes.
+//
+// TilesetFloor.png is deliberately ABSENT: it is 352x417 upstream — one stray
+// pixel row — and assertion 3 (H % 16 === 0) would reject it. Everything else in
+// Backgrounds/Tilesets is 16-aligned.
+{
+  // ---------------------------------------------------------------------------
+  // The autotile source. 80x240 = five stacked 5x3 RPG-Maker-A2 blocks, 13 used
+  // tiles each. Block centres top->bottom, measured: 0 ffad5d sand, 1 adbc3a
+  // light green, 2 74a334 grass, 3 ffcba9 pale, 4 ffffff WHITE.
+  //
+  // Block 4 means winter's snow terrain ALREADY EXISTS as pack art — there is
+  // nothing to synthesise, which is why winter's `ground` layer is `pack` and only
+  // its props get recoloured. Each biome recipe picks its blocks by index.
+  // ---------------------------------------------------------------------------
+  tile_autotile_field: {
+    src: 'ninja-adventure/Backgrounds/Tilesets/TilesetField.png',
+    autotile: { blocks: 5, blockTiles: [5, 3], usedTiles: 13 },
+  },
+
+  // ---------------------------------------------------------------------------
+  // Trees. TilesetNature.png is a 24x21-tile sheet of multi-tile props; the three
+  // canopies in its top-left row are each exactly 32x32, verified by rendering the
+  // region rather than by dividing the sheet and hoping.
+  // ---------------------------------------------------------------------------
+  tile_tree: {
+    src: 'ninja-adventure/Backgrounds/Tilesets/TilesetNature.png',
+    rect: { x: 0, y: 0, w: 32, h: 32 }, atlas: 'fx',
+  },
+  tile_pine_tree: {
+    src: 'ninja-adventure/Backgrounds/Tilesets/TilesetNature.png',
+    rect: { x: 32, y: 0, w: 32, h: 32 }, atlas: 'fx',
+  },
+  // Same canopy through the graveyard LUT: leaves go sage-grey and darken a step,
+  // which reads as bare/dead far better than any single-hue tint would.
+  tile_dead_tree: {
+    src: 'ninja-adventure/Backgrounds/Tilesets/TilesetNature.png',
+    rect: { x: 0, y: 0, w: 32, h: 32 }, atlas: 'fx', lut: 'graveyard',
+  },
+  tile_palm_tree: {
+    src: 'ninja-adventure/Backgrounds/Tilesets/TilesetNature.png',
+    rect: { x: 64, y: 0, w: 32, h: 32 }, atlas: 'fx',
+  },
+
+  // ---------------------------------------------------------------------------
+  // Rocks and ore veins. One silhouette, one declared tint per ore — matched to
+  // the item tints in items.map.json5 so a copper vein and a copper ore icon are
+  // recognisably the same material.
+  // ---------------------------------------------------------------------------
+  tile_rock:         { src: 'ninja-adventure/Items/Resource/Rock.png', atlas: 'fx' },
+  tile_iron_rock:    { src: 'ninja-adventure/Items/Resource/Rock.png', atlas: 'fx', tint: '#8e7c73' },
+  tile_gold_rock:    { src: 'ninja-adventure/Items/Resource/Rock.png', atlas: 'fx', tint: '#ffe18d' },
+  tile_mithril_rock: { src: 'ninja-adventure/Items/Resource/Rock.png', atlas: 'fx', tint: '#71ddee' },
+  tile_coal_rock:    { src: 'ninja-adventure/Items/Resource/Rock.png', atlas: 'fx', tint: '#141b1b' },
+  tile_crystal_rock: { src: 'ninja-adventure/Items/Resource/Rock.png', atlas: 'fx', tint: '#8feff1' },
+  tile_obsidian_rock:{ src: 'ninja-adventure/Items/Resource/Rock.png', atlas: 'fx', tint: '#3b3643' },
+  tile_void_rock:    { src: 'ninja-adventure/Items/Resource/Rock.png', atlas: 'fx', lut: 'void' },
+  tile_uranium_vein: { src: 'ninja-adventure/Items/Resource/Rock.png', atlas: 'fx', tint: '#adbc3a' },
+
+  // ---------------------------------------------------------------------------
+  // Plants. `Backgrounds/Animated/Plant/SpriteSheet16x16.png` is a 4-frame 16x16
+  // animated shrub; frame 0 is the still form used for the static node sprite,
+  // and the full strip is `anim_plant` in fx.map.json5.
+  // ---------------------------------------------------------------------------
+  tile_bush: {
+    src: 'ninja-adventure/Backgrounds/Animated/Plant/SpriteSheet16x16.png',
+    rect: { x: 0, y: 0, w: 16, h: 16 }, atlas: 'fx',
+  },
+  // 20x8, i.e. 2 frames of TEN pixels — not a 16px tile. Declared, not inferred.
+  tile_flower_patch: {
+    src: 'ninja-adventure/Backgrounds/Animated/Flower/SpriteSheet16x16.png',
+    rect: { x: 0, y: 0, w: 10, h: 8 }, atlas: 'fx',
+  },
+  tile_fiber_plant: { src: 'ninja-adventure/Items/Resource/Grass.png', atlas: 'fx' },
+  tile_cactus: {
+    src: 'ninja-adventure/Backgrounds/Animated/Plant/SpriteSheet16x16.png',
+    rect: { x: 0, y: 0, w: 16, h: 16 }, atlas: 'fx', tint: '#56864c',
+  },
+  tile_pepper_plant: {
+    src: 'ninja-adventure/Backgrounds/Animated/Plant/SpriteSheet16x16.png',
+    rect: { x: 0, y: 0, w: 16, h: 16 }, atlas: 'fx', tint: '#d14b34',
+  },
+  tile_lavender_patch: {
+    src: 'ninja-adventure/Backgrounds/Animated/Plant/SpriteSheet16x16.png',
+    rect: { x: 0, y: 0, w: 16, h: 16 }, atlas: 'fx', tint: '#d3a2c0',
+  },
+  tile_nightshade_patch: {
+    src: 'ninja-adventure/Backgrounds/Animated/Plant/SpriteSheet16x16.png',
+    rect: { x: 0, y: 0, w: 16, h: 16 }, atlas: 'fx', tint: '#543c52',
+  },
+  tile_cinderbloom_patch: {
+    src: 'ninja-adventure/Backgrounds/Animated/Plant/SpriteSheet16x16.png',
+    rect: { x: 0, y: 0, w: 16, h: 16 }, atlas: 'fx', tint: '#e46d3a',
+  },
+  tile_void_rose_patch: {
+    src: 'ninja-adventure/Backgrounds/Animated/Plant/SpriteSheet16x16.png',
+    rect: { x: 0, y: 0, w: 16, h: 16 }, atlas: 'fx', lut: 'void',
+  },
+
+  // ---------------------------------------------------------------------------
+  // Interaction nodes
+  // ---------------------------------------------------------------------------
+  tile_dig_spot:     { src: 'ninja-adventure/Items/Action/Interact.png', atlas: 'fx', tint: '#816855' },
+  tile_fishing_spot: { src: 'ninja-adventure/Items/Resource/Water.png', atlas: 'fx' },
+}
