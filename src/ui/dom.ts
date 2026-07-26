@@ -49,7 +49,7 @@ export function h<K extends keyof HTMLElementTagNameMap>(
   ...children: Child[]
 ): HTMLElementTagNameMap[K] {
   const el = document.createElement(tag);
-  if (attrs != null) {
+  if (attrs !== null && attrs !== undefined) {
     for (const [key, value] of Object.entries(attrs)) {
       if (value === undefined || value === null) continue;
       if (key === 'class') el.className = String(value);
